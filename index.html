@@ -1,0 +1,3979 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4f6fb">
+<meta name="description" content="Тренажёр для подготовки к зачёту по основам военной подготовки: карточки, тест, билеты и прогресс.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="ОВП · Тренажёр к зачёту">
+<meta property="og:description" content="116 вопросов: карточки для учёбы, тест с разбором ошибок и случайные билеты с таймером. Работает офлайн, прогресс сохраняется в браузере.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%233558e8'/%3E%3Cpath d='M18 33l9 9 19-21' fill='none' stroke='%23fff' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<title>ОВП · Тренажёр к зачёту</title>
+<style>
+:root {
+  --bg: #f3f5fa;
+  --surface: #ffffff;
+  --surface-2: #eef2f8;
+  --text: #182033;
+  --muted: #65718a;
+  --border: #dde4ef;
+  --primary: #3558e8;
+  --on-primary: #ffffff;
+  --primary-soft: #e8edff;
+  --success: #128a64;
+  --success-ink: #0b6b4d;
+  --success-soft: #e2f5ec;
+  --on-success: #ffffff;
+  --danger: #d43c43;
+  --danger-ink: #b02a31;
+  --danger-soft: #fdebec;
+  --warn: #a65a06;
+  --warn-soft: #fff3dc;
+  --warn-border: #f0d39b;
+  --shadow: 0 10px 30px rgba(24, 32, 51, .07);
+  --shadow-sm: 0 2px 8px rgba(24, 32, 51, .08);
+  --topbar-bg: rgba(243, 245, 250, .88);
+  --focus: #3558e8;
+  --radius: 20px;
+}
+
+html[data-theme="dark"] {
+  --bg: #0e1320;
+  --surface: #171e2d;
+  --surface-2: #202a3d;
+  --text: #eef2fb;
+  --muted: #98a5bd;
+  --border: #2a364d;
+  --primary: #7d9bff;
+  --on-primary: #0b1220;
+  --primary-soft: #1d2a4f;
+  --success: #2fbf91;
+  --success-ink: #6ee0b8;
+  --success-soft: #123227;
+  --on-success: #06211a;
+  --danger: #ff6b72;
+  --danger-ink: #ff9da2;
+  --danger-soft: #3b1c23;
+  --warn: #ffb454;
+  --warn-soft: #332713;
+  --warn-border: #6b5124;
+  --shadow: 0 12px 34px rgba(0, 0, 0, .28);
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, .25);
+  --topbar-bg: rgba(14, 19, 32, .86);
+  --focus: #9db2ff;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--bg);
+  min-height: 100vh;
+}
+
+button, select, input { font: inherit; }
+button { color: inherit; }
+a { color: var(--primary); }
+h1, h2, h3, p { margin-top: 0; }
+svg { flex: none; }
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* ---------- Top bar ---------- */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--topbar-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+}
+
+.topbar-inner {
+  max-width: 920px;
+  height: 64px;
+  margin: 0 auto;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text);
+  text-decoration: none;
+  min-width: 0;
+}
+
+.brand-logo {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-size: .78rem;
+  font-weight: 800;
+  letter-spacing: .03em;
+  color: #fff;
+  background: linear-gradient(135deg, #3558e8, #6a4df4);
+  box-shadow: 0 4px 12px rgba(53, 88, 232, .28);
+}
+
+html[data-theme="dark"] .brand-logo { color: #0b1220; }
+
+.brand-text { display: flex; flex-direction: column; min-width: 0; line-height: 1.2; }
+.brand-text strong { font-size: .95rem; letter-spacing: -.01em; }
+.brand-text small { color: var(--muted); font-size: .72rem; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.topnav {
+  display: flex;
+  gap: 2px;
+  padding: 4px;
+  background: var(--surface-2);
+  border-radius: 14px;
+}
+
+.nav-btn {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .15s ease, color .15s ease, box-shadow .15s ease;
+}
+
+.topnav .nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  font-size: .87rem;
+  white-space: nowrap;
+}
+
+.topnav .nav-btn svg { width: 16px; height: 16px; }
+.topnav .nav-btn:hover { color: var(--text); }
+.topnav .nav-btn.active { background: var(--surface); color: var(--primary); box-shadow: var(--shadow-sm); }
+
+.icon-btn {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: border-color .15s ease, transform .1s ease;
+}
+
+.icon-btn:hover { border-color: var(--primary); }
+.icon-btn:active { transform: scale(.96); }
+.icon-btn svg { width: 19px; height: 19px; }
+
+/* ---------- Layout ---------- */
+main {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 24px 16px 20px;
+}
+
+.view { display: none; }
+.view.active { display: block; animation: viewIn .22s ease; }
+
+@keyframes viewIn {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: none; }
+}
+
+.view-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.eyebrow {
+  margin: 0 0 4px;
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--primary);
+}
+
+h1 { margin: 0; font-size: clamp(1.55rem, 4vw, 2rem); line-height: 1.15; letter-spacing: -.025em; }
+.subtitle { margin: 6px 0 0; color: var(--muted); font-size: .92rem; max-width: 56ch; }
+.muted { color: var(--muted); }
+.small { font-size: .82rem; }
+
+.stat-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 13px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  font-size: .82rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.stat-pill strong { color: var(--text); font-size: .9rem; }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 22px;
+}
+
+.card + .card { margin-top: 14px; }
+
+.section-title {
+  margin: 0 0 12px;
+  font-size: 1.05rem;
+  letter-spacing: -.01em;
+}
+
+/* ---------- Chips / toolbar / forms ---------- */
+.section-strip {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 2px 2px 8px;
+  margin: 0 -2px 8px;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.section-strip::-webkit-scrollbar { display: none; }
+
+.chip {
+  flex: none;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  border-radius: 999px;
+  padding: 8px 12px;
+  font-size: .82rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background .15s ease, color .15s ease, border-color .15s ease;
+}
+.chip:hover { border-color: var(--primary); color: var(--text); }
+.chip.active { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 6px 0 12px;
+}
+
+.field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.field > span, .field > label {
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+select {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  min-height: 44px;
+  padding: 9px 38px 9px 13px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+  color: var(--text);
+  font-size: .9rem;
+  font-weight: 500;
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2365718a' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 13px center;
+}
+
+select:hover { border-color: var(--primary); }
+
+.toolbar .field { flex-direction: row; align-items: center; gap: 8px; }
+.toolbar .field select { width: auto; max-width: 100%; }
+.toolbar .field > span { white-space: nowrap; }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 16px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  font-size: .92rem;
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform .1s ease, filter .15s ease, border-color .15s ease, background .15s ease;
+  user-select: none;
+}
+.btn:hover { filter: brightness(.97); }
+html[data-theme="dark"] .btn:hover { filter: brightness(1.08); }
+.btn:active { transform: scale(.985); }
+.btn:disabled { opacity: .45; cursor: not-allowed; transform: none; filter: none; }
+
+.btn-primary { background: var(--primary); color: var(--on-primary); }
+.btn-success { background: var(--success); color: var(--on-success); }
+.btn-danger { background: var(--danger); color: #fff; }
+html[data-theme="dark"] .btn-danger { color: #1c0709; }
+.btn-outline { background: var(--surface); border-color: var(--border); color: var(--text); }
+.btn-outline:hover { border-color: var(--primary); }
+.btn-soft { background: var(--primary-soft); color: var(--primary); }
+.btn-warn { background: var(--warn-soft); border-color: var(--warn-border); color: var(--warn); }
+.btn-danger-soft { background: var(--danger-soft); border-color: transparent; color: var(--danger-ink); }
+.btn-ghost { background: transparent; border-color: transparent; color: var(--muted); padding-left: 10px; padding-right: 10px; }
+.btn-ghost:hover { color: var(--text); }
+.btn-lg { min-height: 52px; padding: 12px 22px; font-size: .98rem; border-radius: 14px; }
+.btn-block { width: 100%; }
+.btn-sm { min-height: 38px; padding: 7px 12px; font-size: .82rem; border-radius: 10px; }
+
+.btn-reveal {
+  width: 100%;
+  min-height: 56px;
+  margin-top: 18px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  border: 1.5px dashed var(--primary);
+  font-size: 1rem;
+}
+.btn-reveal small { font-weight: 500; opacity: .75; font-size: .78rem; }
+
+.link-btn {
+  background: none;
+  border: none;
+  padding: 4px 6px;
+  color: var(--muted);
+  font-size: .82rem;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.link-btn:hover { color: var(--text); }
+
+/* ---------- Question card ---------- */
+.q-card { padding: 22px; }
+
+.q-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 13px;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .01em;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+.badge-sec { background: var(--surface-2); color: var(--muted); }
+.badge-warn { background: var(--warn-soft); color: var(--warn); border: 1px solid var(--warn-border); }
+.badge-ok { background: var(--success-soft); color: var(--success-ink); }
+.badge-rep { background: var(--warn-soft); color: var(--warn); }
+.badge-primary { background: var(--primary-soft); color: var(--primary); }
+.badge-danger { background: var(--danger-soft); color: var(--danger-ink); }
+
+.q-text {
+  margin: 0;
+  font-size: clamp(1.13rem, 2.7vw, 1.38rem);
+  line-height: 1.4;
+  letter-spacing: -.012em;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+.answer-box {
+  margin-top: 18px;
+  padding: 15px 16px;
+  border-radius: 14px;
+  background: var(--surface-2);
+  border-left: 4px solid var(--primary);
+}
+.answer-label {
+  font-size: .7rem;
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--primary);
+}
+.answer-text {
+  margin: 5px 0 0;
+  font-size: .96rem;
+  line-height: 1.62;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.caveat {
+  margin-top: 12px;
+  padding: 11px 13px;
+  border-radius: 12px;
+  background: var(--warn-soft);
+  border: 1px solid var(--warn-border);
+  color: var(--text);
+  font-size: .86rem;
+  line-height: 1.5;
+}
+.caveat strong { color: var(--warn); }
+.caveat .caveat-icon { margin-right: 4px; }
+
+.rate-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 16px;
+}
+.rate-row .btn { min-height: 50px; }
+
+.study-unmark { display: flex; justify-content: center; margin-top: 8px; }
+
+.card-nav {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+}
+.card-nav .btn:first-child { justify-self: start; min-width: 120px; }
+.card-nav .btn:last-child { justify-self: end; min-width: 120px; }
+.counter { font-size: .82rem; font-weight: 600; color: var(--muted); text-align: center; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.empty-state {
+  text-align: center;
+  padding: 34px 18px;
+}
+.empty-state .empty-icon { font-size: 2rem; margin-bottom: 6px; }
+.empty-state h3 { margin: 0 0 6px; font-size: 1.1rem; }
+.empty-state p { margin: 0 auto 16px; color: var(--muted); max-width: 42ch; font-size: .92rem; }
+
+/* ---------- Session / test / ticket ---------- */
+.session-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.session-info { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-size: .8rem;
+  font-weight: 600;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.pill strong { color: var(--text); }
+.pill.timer { font-variant-numeric: tabular-nums; color: var(--text); }
+.pill.timer.danger { color: var(--danger-ink); background: var(--danger-soft); border-color: transparent; }
+
+.progress-bar {
+  height: 6px;
+  background: var(--surface-2);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+.progress-bar > span {
+  display: block;
+  height: 100%;
+  background: var(--primary);
+  border-radius: inherit;
+  transition: width .25s ease;
+}
+
+.option-list { display: grid; gap: 9px; margin-top: 18px; }
+
+.option-btn {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  width: 100%;
+  text-align: left;
+  padding: 12px 13px;
+  border-radius: 14px;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: .93rem;
+  line-height: 1.42;
+  cursor: pointer;
+  transition: border-color .15s ease, background .15s ease;
+}
+.option-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-soft); }
+.option-btn:disabled { cursor: default; }
+.option-letter {
+  flex: none;
+  width: 27px;
+  height: 27px;
+  border-radius: 50%;
+  background: var(--surface-2);
+  color: var(--muted);
+  display: grid;
+  place-items: center;
+  font-size: .76rem;
+  font-weight: 800;
+  line-height: 1;
+  margin-top: 1px;
+}
+.option-btn.correct { border-color: var(--success); background: var(--success-soft); }
+.option-btn.correct .option-letter { background: var(--success); color: var(--on-success); }
+.option-btn.wrong { border-color: var(--danger); background: var(--danger-soft); }
+.option-btn.wrong .option-letter { background: var(--danger); color: #fff; }
+.option-text { padding-top: 1px; overflow-wrap: anywhere; }
+
+.feedback {
+  margin-top: 14px;
+  padding: 13px 15px;
+  border-radius: 13px;
+  line-height: 1.5;
+  font-size: .9rem;
+}
+.feedback.ok { background: var(--success-soft); border-left: 4px solid var(--success); }
+.feedback.bad { background: var(--danger-soft); border-left: 4px solid var(--danger); }
+.feedback-title { font-weight: 800; margin-bottom: 3px; }
+.feedback.ok .feedback-title { color: var(--success-ink); }
+.feedback.bad .feedback-title { color: var(--danger-ink); }
+.feedback p { margin: 0; }
+.feedback .feedback-corr { margin-top: 4px; }
+
+.actions-row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 16px;
+}
+.actions-row.split { justify-content: space-between; }
+
+.self-reveal { margin-top: 18px; }
+
+.timeup-banner {
+  margin-bottom: 12px;
+  padding: 11px 14px;
+  border-radius: 12px;
+  background: var(--danger-soft);
+  color: var(--danger-ink);
+  font-weight: 600;
+  font-size: .88rem;
+}
+
+.dot-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0 12px; }
+.dot-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: .76rem;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: border-color .15s ease, background .15s ease, color .15s ease;
+}
+.dot-btn:hover { border-color: var(--primary); color: var(--primary); }
+.dot-btn.revealed { border-style: dashed; }
+.dot-btn.ok { background: var(--success-soft); border-color: transparent; color: var(--success-ink); }
+.dot-btn.bad { background: var(--danger-soft); border-color: transparent; color: var(--danger-ink); }
+.dot-btn.current { border-color: var(--primary); color: var(--primary); box-shadow: 0 0 0 3px var(--primary-soft); border-style: solid; }
+.dot-btn.ok.current { color: var(--success-ink); border-color: var(--success); box-shadow: 0 0 0 3px var(--success-soft); }
+.dot-btn.bad.current { color: var(--danger-ink); border-color: var(--danger); box-shadow: 0 0 0 3px var(--danger-soft); }
+
+/* ---------- Setup / forms ---------- */
+.setup-card { padding: 22px; }
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 13px;
+  margin-top: 4px;
+}
+.form-grid.one { grid-template-columns: 1fr; }
+.form-note { margin: 13px 0 0; color: var(--muted); font-size: .82rem; line-height: 1.5; }
+.setup-actions { margin-top: 16px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+.check-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 14px;
+  font-size: .9rem;
+  cursor: pointer;
+  user-select: none;
+}
+.check-row input { width: 18px; height: 18px; margin: 2px 0 0; accent-color: var(--primary); flex: none; }
+.check-row small { display: block; color: var(--muted); font-size: .8rem; }
+
+.last-result-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+  padding-top: 13px;
+  border-top: 1px dashed var(--border);
+  color: var(--muted);
+  font-size: .82rem;
+}
+
+.rules-card { margin-top: 14px; }
+.rules-list { margin: 0; padding-left: 18px; color: var(--muted); font-size: .88rem; line-height: 1.65; }
+.rules-list li + li { margin-top: 4px; }
+.rules-list strong { color: var(--text); }
+
+/* ---------- Result ---------- */
+.result-card { text-align: center; padding: 26px 22px; }
+.result-card h2 { margin: 0 0 4px; font-size: 1.5rem; letter-spacing: -.02em; }
+.result-sub { margin: 0; color: var(--muted); font-size: .9rem; }
+
+.score-ring {
+  --pct: 0;
+  --ring-color: var(--primary);
+  width: 136px;
+  height: 136px;
+  margin: 4px auto 16px;
+  border-radius: 50%;
+  background: conic-gradient(var(--ring-color) calc(var(--pct) * 1%), var(--surface-2) 0);
+  display: grid;
+  place-items: center;
+}
+.score-ring-inner {
+  width: 108px;
+  height: 108px;
+  border-radius: 50%;
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.15;
+}
+.score-ring-inner strong { font-size: 1.7rem; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.score-ring-inner span { font-size: .8rem; color: var(--muted); font-weight: 600; margin-top: 2px; }
+.score-ring.good { --ring-color: var(--success); }
+.score-ring.mid { --ring-color: var(--warn); }
+.score-ring.low { --ring-color: var(--danger); }
+
+.result-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 9px; margin-top: 16px; }
+
+.review-box { margin-top: 14px; text-align: left; padding: 18px 20px; }
+.review-box h3 { margin: 0 0 10px; font-size: 1rem; }
+.review-list { display: grid; gap: 8px; }
+
+details.review-item {
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  background: var(--surface);
+  overflow: hidden;
+}
+details.review-item > summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 11px 13px;
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-size: .9rem;
+  line-height: 1.4;
+  font-weight: 600;
+}
+details.review-item > summary::-webkit-details-marker { display: none; }
+details.review-item > summary::after {
+  content: "+";
+  margin-left: auto;
+  flex: none;
+  color: var(--muted);
+  font-weight: 500;
+  font-size: 1.05rem;
+  line-height: 1.2;
+}
+details.review-item[open] > summary::after { content: "−"; }
+.review-mark {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: .72rem;
+  font-weight: 800;
+  margin-top: 0;
+}
+.review-mark.ok { background: var(--success-soft); color: var(--success-ink); }
+.review-mark.bad { background: var(--danger-soft); color: var(--danger-ink); }
+.review-mark.pending { background: var(--surface-2); color: var(--muted); }
+.review-body { padding: 0 13px 13px 44px; font-size: .88rem; line-height: 1.55; }
+.review-body p { margin: 0 0 7px; white-space: pre-line; }
+.review-body p:last-child { margin-bottom: 0; }
+.review-label { color: var(--muted); font-weight: 600; }
+
+/* ---------- Stats ---------- */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.stat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 14px 15px;
+  box-shadow: var(--shadow-sm);
+}
+.stat-card strong { display: block; font-size: 1.55rem; line-height: 1.15; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.stat-card span { display: block; margin-top: 4px; color: var(--muted); font-size: .78rem; line-height: 1.3; }
+.stat-card.good strong { color: var(--success-ink); }
+.stat-card.warn strong { color: var(--warn); }
+.stat-card.primary strong { color: var(--primary); }
+
+.section-progress-list { display: grid; gap: 8px; }
+.sec-row {
+  width: 100%;
+  text-align: left;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 11px 13px;
+  cursor: pointer;
+  transition: border-color .15s ease;
+}
+.sec-row:hover { border-color: var(--primary); }
+.sec-row-top { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.sec-name { font-size: .88rem; font-weight: 600; line-height: 1.3; }
+.sec-count { flex: none; color: var(--muted); font-size: .78rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.mini-bar { height: 5px; margin-top: 8px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+.mini-bar span { display: block; height: 100%; border-radius: inherit; background: var(--primary); }
+.mini-bar span.done { background: var(--success); }
+
+.history-list { display: grid; }
+.history-item {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--border);
+}
+.history-item:last-child { border-bottom: none; padding-bottom: 2px; }
+.history-item:first-child { padding-top: 2px; }
+.history-icon {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-size: .68rem;
+  font-weight: 800;
+  letter-spacing: .02em;
+}
+.history-icon.ticket { background: var(--warn-soft); color: var(--warn); }
+.history-main { flex: 1; min-width: 0; }
+.history-title { font-size: .88rem; font-weight: 600; line-height: 1.3; }
+.history-date { color: var(--muted); font-size: .76rem; margin-top: 2px; }
+.history-score { flex: none; font-weight: 800; font-size: .9rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.history-score.good { color: var(--success-ink); }
+.history-score.mid { color: var(--warn); }
+.history-score.low { color: var(--danger-ink); }
+
+.error-list { display: grid; gap: 7px; }
+.error-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--surface-2);
+  font-size: .86rem;
+  line-height: 1.4;
+}
+.error-item .err-count { flex: none; font-size: .74rem; font-weight: 800; color: var(--danger-ink); background: var(--danger-soft); padding: 2px 7px; border-radius: 999px; white-space: nowrap; margin-top: 1px; }
+.error-item .err-q { overflow-wrap: anywhere; }
+
+.danger-zone { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 14px; }
+.danger-zone p { margin: 0; color: var(--muted); font-size: .84rem; max-width: 48ch; }
+
+.empty-mini { color: var(--muted); font-size: .88rem; margin: 0; line-height: 1.55; }
+
+/* ---------- Footer / nav / toast ---------- */
+.site-footer {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 8px 16px 26px;
+  text-align: center;
+  color: var(--muted);
+  font-size: .76rem;
+  line-height: 1.6;
+}
+.site-footer p { margin: 0 0 4px; }
+
+.bottomnav { display: none; }
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 26px;
+  transform: translate(-50%, 14px);
+  max-width: calc(100vw - 32px);
+  padding: 10px 17px;
+  border-radius: 999px;
+  background: var(--text);
+  color: var(--bg);
+  font-size: .86rem;
+  font-weight: 600;
+  text-align: center;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .22);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s ease, transform .2s ease;
+  z-index: 100;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 780px) {
+  .topnav { display: none; }
+  .brand-text small { display: none; }
+  .topbar-inner { height: 58px; }
+  .brand-logo { width: 37px; height: 37px; font-size: .74rem; }
+  .bottomnav {
+    display: flex;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 60;
+    padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    box-shadow: 0 -6px 20px rgba(15, 23, 42, .07);
+  }
+  .bottom-btn {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    padding: 6px 4px;
+    border-radius: 12px;
+    font-size: .69rem;
+    line-height: 1.2;
+  }
+  .bottom-btn svg { width: 22px; height: 22px; }
+  .bottom-btn.active { color: var(--primary); background: var(--primary-soft); }
+  main { padding: 18px 12px 16px; }
+  .site-footer { padding: 6px 16px 92px; }
+  .toast { bottom: calc(74px + env(safe-area-inset-bottom)); }
+  .card, .q-card, .setup-card { padding: 17px 16px; border-radius: 18px; }
+  .review-box { padding: 15px 13px; }
+  .view-head { margin-bottom: 13px; }
+  .subtitle { font-size: .87rem; }
+  .btn-reveal { min-height: 52px; }
+}
+
+@media (max-width: 620px) {
+  .stats-grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 520px) {
+  .form-grid { grid-template-columns: 1fr; }
+  .q-text { font-size: 1.1rem; }
+  .answer-text { font-size: .93rem; }
+  .btn { padding-left: 13px; padding-right: 13px; }
+  .rate-row { gap: 8px; }
+  .card-nav { grid-template-columns: 1fr 1fr; }
+  .card-nav .counter { grid-column: 1 / -1; grid-row: 1; }
+  .card-nav .btn:first-child { grid-column: 1; grid-row: 2; justify-self: stretch; }
+  .card-nav .btn:last-child { grid-column: 2; grid-row: 2; justify-self: stretch; }
+  .session-top { align-items: flex-start; }
+  .actions-row { justify-content: stretch; }
+  .actions-row .btn { flex: 1; }
+  .actions-row.ticket-actions [data-action="ticket-finish"] { flex: 1 0 100%; }
+  .actions-row.split .btn { flex: 1 1 auto; }
+  .result-card { padding: 22px 16px; }
+  .review-body { padding-left: 13px; }
+  .toolbar { align-items: stretch; }
+  .toolbar .field { width: 100%; }
+  .toolbar .field select { flex: 1; width: 100%; }
+  .toolbar > .muted { width: 100%; }
+}
+
+@media (max-width: 360px) {
+  .brand-text strong { font-size: .86rem; }
+  .rate-row { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#study" aria-label="ОВП — тренажёр к зачёту">
+      <span class="brand-logo">ОВП</span>
+      <span class="brand-text"><strong>Тренажёр к зачёту</strong><small>военная подготовка · 116 вопросов</small></span>
+    </a>
+    <nav class="topnav" aria-label="Разделы тренажёра">
+      <button class="nav-btn" type="button" data-view="study">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        Учёба
+      </button>
+      <button class="nav-btn" type="button" data-view="test">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        Тест
+      </button>
+      <button class="nav-btn" type="button" data-view="ticket">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4Z"/><path d="M14 6v2M14 11v2M14 16v2"/></svg>
+        Билет
+      </button>
+      <button class="nav-btn" type="button" data-view="stats">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        Прогресс
+      </button>
+    </nav>
+    <button class="icon-btn" id="themeToggle" type="button" aria-label="Переключить тему" title="Сменить тему">
+      <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="view" id="view-study" aria-label="Учёба"></section>
+  <section class="view" id="view-test" aria-label="Тест"></section>
+  <section class="view" id="view-ticket" aria-label="Билет"></section>
+  <section class="view" id="view-stats" aria-label="Прогресс"></section>
+</main>
+
+<footer class="site-footer">
+  <p>116 вопросов · 10 разделов · прогресс хранится только в этом браузере.</p>
+  <p>Материал составлен по перечню вопросов и конспекту. Пункты с пометкой «Сверить с методичкой» стоит уточнить у преподавателя.</p>
+</footer>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<nav class="bottomnav" aria-label="Основная навигация">
+  <button class="nav-btn bottom-btn" type="button" data-view="study">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+    Учёба
+  </button>
+  <button class="nav-btn bottom-btn" type="button" data-view="test">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+    Тест
+  </button>
+  <button class="nav-btn bottom-btn" type="button" data-view="ticket">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4Z"/><path d="M14 6v2M14 11v2M14 16v2"/></svg>
+    Билет
+  </button>
+  <button class="nav-btn bottom-btn" type="button" data-view="stats">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+    Прогресс
+  </button>
+</nav>
+
+<script>
+window.__OVP_DATA__ = {
+ "sections": [
+  {
+   "id": 1,
+   "title": "Общевоинские уставы ВС РФ",
+   "short": "Уставы"
+  },
+  {
+   "id": 2,
+   "title": "Строевая подготовка",
+   "short": "Строевая"
+  },
+  {
+   "id": 3,
+   "title": "Огневая подготовка из стрелкового оружия",
+   "short": "Оружие"
+  },
+  {
+   "id": 4,
+   "title": "Основы тактики общевойсковых подразделений",
+   "short": "Тактика"
+  },
+  {
+   "id": 5,
+   "title": "Радиационная, химическая и биологическая защита",
+   "short": "РХБЗ"
+  },
+  {
+   "id": 6,
+   "title": "Военная топография",
+   "short": "Топография"
+  },
+  {
+   "id": 7,
+   "title": "Основы медицинского обеспечения",
+   "short": "Медицина"
+  },
+  {
+   "id": 8,
+   "title": "Военно-политическая подготовка",
+   "short": "Военполит"
+  },
+  {
+   "id": 9,
+   "title": "Правовая подготовка",
+   "short": "Право"
+  },
+  {
+   "id": 10,
+   "title": "Практические вопросы",
+   "short": "Практика"
+  }
+ ],
+ "questions": [
+  {
+   "id": "1.1",
+   "sec": 1,
+   "num": 1,
+   "q": "Каким нормативно-правовым документом введен в действие Строевой устав Вооруженных сил Российской Федерации?",
+   "a": "Строевой устав введён в действие приказом Министра обороны РФ от 11 марта 2006 г. № 111.",
+   "quiz": [
+    "приказом Министра обороны РФ от 11 марта 2006 г. № 111",
+    "Федеральным законом от 28 марта 1998 г. № 53-ФЗ",
+    "постановлением Правительства РФ от 1 января 2008 г. № 1",
+    "Указом Президента РФ от 10 ноября 2007 г. № 1495"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "1.2",
+   "sec": 1,
+   "num": 2,
+   "q": "Для чего служит Устав гарнизонной и караульной служб Российской Федерации?",
+   "a": "Он определяет предназначение, порядок организации и несения гарнизонной и караульной служб, права и обязанности должностных лиц и военнослужащих, а также порядок проведения гарнизонных мероприятий.",
+   "quiz": [
+    "устанавливает правила внутреннего распорядка и обязанности должностных лиц полка",
+    "определяет сущность воинской дисциплины и виды взысканий",
+    "определяет строевые приёмы и движения без оружия и с оружием",
+    "определяет предназначение, порядок организации и несения гарнизонной и караульной служб, права и обязанности должностных лиц и военнослужащих"
+   ],
+   "correct": 3
+  },
+  {
+   "id": "1.3",
+   "sec": 1,
+   "num": 3,
+   "q": "Когда был утвержден Устав гарнизонной и караульной служб Российской Федерации?",
+   "a": "10 ноября 2007 года Указом Президента РФ № 1495; в действие общевоинские уставы введены с 1 января 2008 года.",
+   "quiz": [
+    "1 января 2008 г., постановлением Правительства РФ",
+    "12 декабря 1993 г., Конституцией РФ",
+    "11 марта 2006 г., приказом Министра обороны РФ № 111",
+    "10 ноября 2007 г., Указом Президента РФ № 1495"
+   ],
+   "correct": 3
+  },
+  {
+   "id": "1.4",
+   "sec": 1,
+   "num": 4,
+   "q": "Что регламентируют Общевоинские уставы Вооруженных Сил Российской Федерации?",
+   "a": "Они устанавливают общие положения военной службы: права и обязанности военнослужащих, взаимоотношения, воинскую дисциплину, внутренний порядок, гарнизонную и караульную службы, строевые приёмы и правила.",
+   "quiz": [
+    "только порядок назначения на воинские должности",
+    "общие положения военной службы: права и обязанности военнослужащих, взаимоотношения, дисциплину, внутренний порядок и службы",
+    "только порядок ведения боевых действий",
+    "только порядок проведения парадов и строевых смотров"
+   ],
+   "correct": 1
+  },
+  {
+   "id": "1.5",
+   "sec": 1,
+   "num": 5,
+   "q": "Как подразделяются Уставы Вооруженных Сил РФ?",
+   "a": "На общевоинские уставы и боевые уставы. Общевоинские устанавливают повседневный порядок службы, боевые — основы подготовки и ведения боевых действий.",
+   "quiz": [
+    "на строевые и тактические",
+    "на общевоинские и боевые",
+    "на внутренние и караульные",
+    "на постоянные и временные"
+   ],
+   "correct": 1
+  },
+  {
+   "id": "1.6",
+   "sec": 1,
+   "num": 6,
+   "q": "Какие уставы относятся к общевоинским уставам Вооруженных Сил Российской Федерации?",
+   "a": "Устав внутренней службы, Дисциплинарный устав, Устав гарнизонной и караульной служб, Строевой устав.",
+   "quiz": [
+    "Устав гарнизонной и караульной служб, Строевой устав и Устав военной полиции",
+    "Устав внутренней службы, Дисциплинарный устав, Строевой устав и Боевой устав Сухопутных войск",
+    "Устав внутренней службы, Дисциплинарный устав, Устав гарнизонной и караульной служб, Строевой устав",
+    "Дисциплинарный устав, Устав внутренней службы и Боевой устав"
+   ],
+   "correct": 2
+  },
+  {
+   "id": "1.7",
+   "sec": 1,
+   "num": 7,
+   "q": "Какой устав определяет права и обязанности военнослужащих, взаимоотношения между ними, обязанности основных должностных лиц полка и его подразделений, а также правила внутреннего распорядка?",
+   "a": "Устав внутренней службы ВС РФ.",
+   "quiz": [
+    "Устав внутренней службы ВС РФ",
+    "Строевой устав ВС РФ",
+    "Устав гарнизонной и караульной служб ВС РФ",
+    "Дисциплинарный устав ВС РФ"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "1.8",
+   "sec": 1,
+   "num": 8,
+   "q": "Какой устав определяет предназначение, порядок организации и несения гарнизонной и караульной служб, права и обязанности должностных лиц гарнизона и военнослужащих, несущих эти службы, а также регламентирует проведение гарнизонных мероприятий с участием войск?",
+   "a": "Устав гарнизонной и караульной служб ВС РФ.",
+   "quiz": [
+    "Строевой устав ВС РФ",
+    "Устав гарнизонной и караульной служб ВС РФ",
+    "Дисциплинарный устав ВС РФ",
+    "Устав внутренней службы ВС РФ"
+   ],
+   "correct": 1
+  },
+  {
+   "id": "1.9",
+   "sec": 1,
+   "num": 9,
+   "q": "Какой устав определяет сущность воинской дисциплины, обязанности военнослужащих по ее соблюдению, виды поощрений и дисциплинарных взысканий, права командиров (начальников) по их применению, а также порядок подачи и рассмотрения обращений (предложений, заявлений и жалоб)?",
+   "a": "Дисциплинарный устав ВС РФ.",
+   "quiz": [
+    "Строевой устав ВС РФ",
+    "Дисциплинарный устав ВС РФ",
+    "Устав внутренней службы ВС РФ",
+    "Устав гарнизонной и караульной служб ВС РФ"
+   ],
+   "correct": 1
+  },
+  {
+   "id": "1.10",
+   "sec": 1,
+   "num": 10,
+   "q": "Какой устав определяет строевые приемы и движения без оружия и с оружием, строи подразделений и воинских частей в пешем порядке и на машинах, порядок выполнения воинского приветствия, проведения строевого осмотра, положение Боевого знамени в строю воинской части, порядок его выноса и относа, обязанности военнослужащих перед построением и в строю и требования к их строевой подготовке, а также способы передвижения военнослужащих на поле боя и порядок действий при внезапном нападении противника?",
+   "a": "Строевой устав ВС РФ.",
+   "quiz": [
+    "Устав гарнизонной и караульной служб ВС РФ",
+    "Строевой устав ВС РФ",
+    "Дисциплинарный устав ВС РФ",
+    "Устав внутренней службы ВС РФ"
+   ],
+   "correct": 1
+  },
+  {
+   "id": "1.11",
+   "sec": 1,
+   "num": 11,
+   "q": "Что является согласно положению Устава внутренней службы, основным принципом, определяющим руководство вооруженными силами и взаимоотношения между военнослужащими?",
+   "a": "Единоначалие: командир обладает всей полнотой распорядительной власти и несёт ответственность за подразделение; приказы выполняются беспрекословно, точно и в срок.",
+   "quiz": [
+    "Разделение властей",
+    "Выборность командиров",
+    "Единоначалие",
+    "Коллегиальность"
+   ],
+   "correct": 2
+  },
+  {
+   "id": "1.12",
+   "sec": 1,
+   "num": 12,
+   "q": "Кто отвечает за состояние воинской дисциплины в воинской части согласно Дисциплинарному уставу Вооруженных сил?",
+   "a": "Командир воинской части несёт ответственность за состояние воинской дисциплины в подчинённой части.",
+   "quiz": [
+    "Командир воинской части",
+    "Начальник гарнизона",
+    "Только военная прокуратура",
+    "Каждый военнослужащий лично"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "1.13",
+   "sec": 1,
+   "num": 13,
+   "q": "Где определены положения, регламентирующие порядок применяемых поощрений и взысканий к военнослужащим?",
+   "a": "В Дисциплинарном уставе ВС РФ.",
+   "quiz": [
+    "В Дисциплинарном уставе ВС РФ",
+    "В Уставе внутренней службы ВС РФ",
+    "В Строевом уставе ВС РФ",
+    "В Федеральном законе «О статусе военнослужащих»"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "1.14",
+   "sec": 1,
+   "num": 14,
+   "q": "Кто назначается в наряд по парку?",
+   "a": "В наряд по парку назначаются дежурный по парку и дневальные по парку. Дежурный по парку назначается из офицеров или прапорщиков (в отдельном батальоне — из прапорщиков или сержантов), дневальные по парку — из солдат или сержантов. В суточный наряд полка также включаются механики-водители (водители) дежурных тягачей.",
+   "quiz": [
+    "Дежурный по роте и дневальные по роте",
+    "Начальник караула и караульные",
+    "Только дежурный по парку",
+    "Дежурный по парку и дневальные по парку"
+   ],
+   "correct": 3
+  },
+  {
+   "id": "1.15",
+   "sec": 1,
+   "num": 15,
+   "q": "Основная задача наряда по КПП?",
+   "a": "Контроль пропуска людей, транспорта и имущества на территорию воинской части и с территории, проверка документов и соблюдение пропускного режима.",
+   "quiz": [
+    "Поддержание внутреннего порядка в роте",
+    "Охрана Боевого знамени части",
+    "Обслуживание техники в парке",
+    "Контроль пропуска людей, транспорта и имущества, проверка документов и соблюдение пропускного режима"
+   ],
+   "correct": 3
+  },
+  {
+   "id": "1.16",
+   "sec": 1,
+   "num": 16,
+   "q": "Какие ограничения прав вводятся по отношению к военнослужащим в соответствии с законодательством Российской Федерации?",
+   "a": "Военнослужащие сохраняют права и свободы человека и гражданина с ограничениями, установленными федеральными законами (прежде всего № 76-ФЗ «О статусе военнослужащих»). В частности, они не вправе: заниматься другой оплачиваемой деятельностью, кроме педагогической, научной и иной творческой, если она не мешает исполнению обязанностей военной службы; участвовать в забастовках и ином прекращении исполнения обязанностей военной службы; разглашать государственную или иную охраняемую законом тайну, обсуждать и критиковать приказы командира; состоять в общественных объединениях, преследующих политические цели. Участие в собраниях, митингах и шествиях допускается только в свободное от службы время, мирно, без оружия и вне территории воинской части (ст. 7, 9, 10 Закона № 76-ФЗ).",
+   "quiz": [
+    "Не имеют права на свободу совести и вероисповедания",
+    "Полностью лишены права избирать и быть избранными",
+    "Не могут обращаться с предложениями и жалобами",
+    "Нельзя заниматься другой оплачиваемой деятельностью (кроме педагогической, научной и иной творческой), участвовать в забастовках; свобода слова ограничена запретом разглашать тайну и обсуждать приказы"
+   ],
+   "correct": 3,
+   "caveat": "Полный перечень ограничений зависит от формулировки в методичке; здесь приведены нормы Закона № 76-ФЗ."
+  },
+  {
+   "id": "1.17",
+   "sec": 1,
+   "num": 17,
+   "q": "Основная задача наряда по роте?",
+   "a": "Дежурный по роте отвечает за выполнение распорядка дня и поддержание внутреннего порядка в роте, сохранность оружия, боеприпасов и имущества, не допускает ухода военнослужащих из расположения части без разрешения; дневальные по роте следят за порядком, чистотой и докладывают дежурному обо всех происшествиях.",
+   "quiz": [
+    "Контролировать пропуск транспорта на территорию части",
+    "Охранять КПП и проверять пропуска",
+    "Руководить боевой подготовкой роты",
+    "Поддерживать внутренний порядок, сохранность оружия и имущества, соблюдение распорядка дня"
+   ],
+   "correct": 3
+  },
+  {
+   "id": "1.18",
+   "sec": 1,
+   "num": 18,
+   "q": "Какими документами осуществляется распределение времени в воинской части в течение суток?",
+   "a": "Распорядком дня и регламентом служебного времени, утверждаемыми командиром воинской части.",
+   "quiz": [
+    "Графиком отпусков и увольнений",
+    "Военной присягой и уставами",
+    "Только приказами Министра обороны РФ",
+    "Распорядком дня и регламентом служебного времени"
+   ],
+   "correct": 3
+  },
+  {
+   "id": "1.19",
+   "sec": 1,
+   "num": 19,
+   "q": "На какой основе строятся взаимоотношения между военнослужащими?",
+   "a": "На основе взаимного уважения, воинской вежливости, соблюдения субординации и единоначалия; отношения строятся по принципу «начальник — подчинённый» и «старший — младший».",
+   "quiz": [
+    "На основе дружбы и личной симпатии",
+    "Только на основе равенства воинских должностей",
+    "На основе взаимного уважения, воинской вежливости, субординации и единоначалия",
+    "На основе коммерческих договоров"
+   ],
+   "correct": 2
+  },
+  {
+   "id": "1.20",
+   "sec": 1,
+   "num": 20,
+   "q": "Как может быть поощрен военнослужащий, имеющий дисциплинарное взыскание?",
+   "a": "Военнослужащий, имеющий дисциплинарное взыскание, может быть поощрён только путём снятия ранее применённого взыскания. Снятие взыскания является мерой поощрения и применяется командиром (начальником) в порядке, установленном Дисциплинарным уставом.",
+   "quiz": [
+    "Любым поощрением на усмотрение командира",
+    "Только путём объявления строгого выговора",
+    "Только путём снятия ранее применённого взыскания",
+    "Не может быть поощрён до увольнения со службы"
+   ],
+   "correct": 2
+  },
+  {
+   "id": "1.21",
+   "sec": 1,
+   "num": 21,
+   "q": "Поощрение – сообщение на Родину (по месту жительства родителей военнослужащего или лиц, на воспитании которых он находится) либо по месту прежней работы (учебы) военнослужащего об образцовом исполнении им воинского долга и о полученных поощрениях – применяется в отношении каких военнослужащих?",
+   "a": "К военнослужащим, проходящим военную службу по призыву.",
+   "quiz": [
+    "К военнослужащим, проходящим военную службу по призыву",
+    "К офицерам и прапорщикам",
+    "К военнослужащим по контракту",
+    "К гражданскому персоналу воинской части"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "1.22",
+   "sec": 1,
+   "num": 22,
+   "q": "Какие поощрения имеет право объявить командир отделения, заместитель командира взвода, старшина роты (команды) и командир взвода (группы)?",
+   "a": "В пределах предоставленных полномочий они вправе объявить благодарность и снять ранее наложенные ими дисциплинарные взыскания.",
+   "quiz": [
+    "Назначить в наряд вне очереди",
+    "Лишить очередного увольнения",
+    "Объявить благодарность и снять ранее наложенные ими дисциплинарные взыскания",
+    "Объявить строгий выговор"
+   ],
+   "correct": 2
+  },
+  {
+   "id": "1.23",
+   "sec": 1,
+   "num": 23,
+   "q": "За какие нарушения военнослужащие привлекаются к дисциплинарной ответственности?",
+   "a": "За дисциплинарный проступок — противоправное, виновное действие или бездействие, нарушающее воинскую дисциплину, требования уставов, приказов и правил военной службы.",
+   "quiz": [
+    "Только за невыполнение боевого приказа в бою",
+    "Только за уголовные преступления",
+    "За дисциплинарный проступок — противоправное виновное деяние, нарушающее воинскую дисциплину и требования уставов",
+    "За любые бытовые споры между военнослужащими"
+   ],
+   "correct": 2
+  },
+  {
+   "id": "2.1",
+   "sec": 2,
+   "num": 1,
+   "q": "Что называется строем?",
+   "a": "Строй — установленное уставом размещение военнослужащих, подразделений и воинских частей для их совместных действий в пешем порядке и на машинах.",
+   "quiz": [
+    "Установленное уставом размещение военнослужащих, подразделений и воинских частей для совместных действий в пешем порядке и на машинах",
+    "Построение военнослужащих в затылок друг другу",
+    "Правая или левая оконечность построения",
+    "Расстояние по фронту между военнослужащими и машинами"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "2.2",
+   "sec": 2,
+   "num": 2,
+   "q": "Что называется интервалом?",
+   "a": "Интервал — расстояние по фронту между военнослужащими, подразделениями и машинами.",
+   "quiz": [
+    "Расстояние по фронту между военнослужащими, подразделениями и машинами",
+    "Правая оконечность строя",
+    "Расстояние в глубину между военнослужащими и машинами",
+    "Расстояние от первой шеренги до последней"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "2.3",
+   "sec": 2,
+   "num": 3,
+   "q": "Что называется глубиной строя?",
+   "a": "Глубина строя — расстояние от первой шеренги (впереди стоящего военнослужащего) до последней шеренги (позади стоящего), а при действиях на машинах — от первой линии машин до последней.",
+   "quiz": [
+    "Количество военнослужащих в одной шеренге",
+    "Расстояние от первой шеренги (впереди стоящего) до последней (позади стоящего), а на машинах — от первой линии машин до последней",
+    "Высота построения подразделения",
+    "Расстояние по фронту между военнослужащими"
+   ],
+   "correct": 1
+  },
+  {
+   "id": "2.4",
+   "sec": 2,
+   "num": 4,
+   "q": "Что называется шеренгой?",
+   "a": "Шеренга — строй, в котором военнослужащие размещены один возле другого на одной линии на установленных интервалах.",
+   "quiz": [
+    "Построение подразделения в движении",
+    "Расстояние по фронту между подразделениями",
+    "Строй, в котором военнослужащие размещены один возле другого на одной линии на установленных интервалах",
+    "Строй, в котором военнослужащие расположены в затылок друг другу"
+   ],
+   "correct": 2
+  },
+  {
+   "id": "2.5",
+   "sec": 2,
+   "num": 5,
+   "q": "Что называется дистанцией?",
+   "a": "Дистанция — расстояние в глубину между военнослужащими, подразделениями или машинами.",
+   "quiz": [
+    "Расстояние по фронту между военнослужащими",
+    "Ширина строя по фронту",
+    "Расстояние от первой до последней шеренги",
+    "Расстояние в глубину между военнослужащими, подразделениями или машинами"
+   ],
+   "correct": 3
+  },
+  {
+   "id": "2.6",
+   "sec": 2,
+   "num": 6,
+   "q": "Что называется флангом?",
+   "a": "Фланг — правая или левая оконечность строя. При поворотах строя названия флангов не изменяются.",
+   "quiz": [
+    "Правая или левая оконечность строя",
+    "Передняя часть колонны",
+    "Центр построения подразделения",
+    "Расстояние между шеренгами"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "2.7",
+   "sec": 2,
+   "num": 7,
+   "q": "Что называется колонной?",
+   "a": "Колонна — строй, в котором военнослужащие или подразделения расположены в затылок друг другу, а подразделения (машины) — одно за другим на установленных дистанциях.",
+   "quiz": [
+    "Строй, в котором военнослужащие размещены на одной линии на установленных интервалах",
+    "Строй, в котором военнослужащие или подразделения расположены в затылок друг другу, а подразделения (машины) — одно за другим на установленных дистанциях",
+    "Построение подразделения в одну шеренгу",
+    "Расположение подразделений по фронту в линию"
+   ],
+   "correct": 1
+  },
+  {
+   "id": "2.8",
+   "sec": 2,
+   "num": 8,
+   "q": "Что называется развёрнутым строем?",
+   "a": "Строй, в котором подразделения расположены по фронту в одну линию или в линию колонн с установленными интервалами.",
+   "quiz": [
+    "Строй, в котором подразделения расположены по фронту в одну линию или в линию колонн на установленных интервалах",
+    "Строй для совершения марша",
+    "Строй, в котором военнослужащие стоят в затылок друг другу",
+    "Строй, в котором подразделение действует в движении в колонне"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "2.9",
+   "sec": 2,
+   "num": 9,
+   "q": "Что называется походным строем?",
+   "a": "Строй, в котором подразделение построено в колонну или колонны и действует в движении.",
+   "quiz": [
+    "Строй, в котором подразделения расположены по фронту в одну линию",
+    "Строй, в котором военнослужащие размещены на одной линии",
+    "Строй для проведения строевого смотра",
+    "Строй, в котором подразделение построено в колонну или колонны и действует в движении"
+   ],
+   "correct": 3
+  },
+  {
+   "id": "2.10",
+   "sec": 2,
+   "num": 10,
+   "q": "Направляющим называется?",
+   "a": "Военнослужащий (подразделение, машина), движущийся головным в указанном направлении; остальные согласуют с ним своё движение.",
+   "quiz": [
+    "Военнослужащий (подразделение, машина), движущийся последним в колонне",
+    "Крайний справа военнослужащий в шеренге",
+    "Военнослужащий (подразделение, машина), движущийся головным в указанном направлении",
+    "Командир подразделения, идущий в середине колонны"
+   ],
+   "correct": 2
+  },
+  {
+   "id": "2.11",
+   "sec": 2,
+   "num": 11,
+   "q": "Замыкающим колонны называется?",
+   "a": "Военнослужащий (подразделение, машина), движущийся последним в колонне.",
+   "quiz": [
+    "Дежурный по подразделению",
+    "Военнослужащий, движущийся головным в указанном направлении",
+    "Военнослужащий (подразделение, машина), движущийся последним в колонне",
+    "Крайний слева военнослужащий в шеренге"
+   ],
+   "correct": 2
+  },
+  {
+   "id": "2.12",
+   "sec": 2,
+   "num": 12,
+   "q": "Что обозначает положение “ВОЛЬНО”?",
+   "a": "Можно, не сходя с места, ослабить в колене правую или левую ногу, но нельзя сходить с места, ослаблять внимание и разговаривать.",
+   "quiz": [
+    "Запрещено любое движение и разговор",
+    "Можно, не сходя с места, ослабить в колене правую или левую ногу, но нельзя ослаблять внимание и разговаривать",
+    "Можно сойти с места и встать свободно",
+    "Можно разговаривать и смотреть по сторонам"
+   ],
+   "correct": 1
+  },
+  {
+   "id": "2.13",
+   "sec": 2,
+   "num": 13,
+   "q": "Как осуществляется поворот кругом на месте?",
+   "a": "По команде «Кругом» поворот производится в сторону левой руки на левом каблуке и правом носке на 180°, после чего нога приставляется; корпус сохраняет положение строевой стойки.",
+   "quiz": [
+    "Через правое плечо на 180°",
+    "В сторону левой руки, на левом каблуке и правом носке, на 180°",
+    "В сторону правой руки, на правом каблуке и левом носке, на 180°",
+    "На левом носке и правом каблуке на 90°"
+   ],
+   "correct": 1
+  },
+  {
+   "id": "2.14",
+   "sec": 2,
+   "num": 14,
+   "q": "Где должен находиться автомат при строевой стойке с оружием?",
+   "a": "При строевой стойке с оружием автомат находится в положении «на ремень» дульной частью вверх, кистью правой руки касаясь верхнего края поясного ремня. Автомат со складывающимся прикладом — в положении «на ремень» дульной частью вниз (Строевой устав, ст. 39).",
+   "quiz": [
+    "В правой руке стволом вниз у ноги",
+    "В положении «на ремень» дульной частью вверх, кистью правой руки касаясь верхнего края поясного ремня; автомат со складывающимся прикладом — дульной частью вниз",
+    "Только в положении «на грудь»",
+    "В положении «за спину», стволом вверх"
+   ],
+   "correct": 1
+  },
+  {
+   "id": "2.15",
+   "sec": 2,
+   "num": 15,
+   "q": "Как необходимо правильно осуществлять повороты на месте?",
+   "a": "Повороты налево и кругом выполняются в сторону левой руки на левом каблуке и правом носке, направо — в сторону правой руки на правом каблуке и левом носке. После поворота нога приставляется, корпус сохраняет положение строевой стойки.",
+   "quiz": [
+    "Налево и кругом — в сторону левой руки на левом каблуке и правом носке, направо — в сторону правой руки на правом каблуке и левом носке, с приставлением ноги",
+    "Налево — на правом каблуке, направо — на левом каблуке",
+    "На носках обеих ног без приставления ноги",
+    "Только на правой ноге с приставлением левой"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "2.16",
+   "sec": 2,
+   "num": 16,
+   "q": "Как правильно необходимо положить оружие?",
+   "a": "Подаётся команда «Отделение, положить — ОРУЖИЕ». По команде «Положить» автоматы и ручные гранатомёты берутся в правую руку, карабины и пулемёты — в положение «к ноге» (у пулемётов откидываются сошки). По команде «ОРУЖИЕ» первая шеренга делает два шага вперёд и приставляет ногу, после чего обе шеренги одновременно делают шаг левой ногой вперёд и кладут оружие на землю рукояткой затвора (затворной рамы) вниз, затыльником приклада у носка правой ноги; затем выпрямляются и приставляют левую ногу (Строевой устав, ст. 88)."
+  },
+  {
+   "id": "3.1",
+   "sec": 3,
+   "num": 1,
+   "q": "Дать определение баллистике?",
+   "a": "Баллистика — наука о движении снарядов (пуль) после выстрела и связанных с этим явлениях.",
+   "quiz": [
+    "Наука о движении пуль и снарядов после выстрела и связанных с этим явлениях",
+    "Наука о топографических картах и ориентировании",
+    "Наука о строении и ремонте стрелкового оружия",
+    "Наука о взрывчатых веществах и их производстве"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "3.2",
+   "sec": 3,
+   "num": 2,
+   "q": "Чем занимается внутренняя баллистика?",
+   "a": "Изучает процессы, происходящие в канале ствола при выстреле: воспламенение порохового заряда, образование газов, движение пули и давление.",
+   "quiz": [
+    "Изучает процессы в канале ствола при выстреле: воспламенение заряда, образование газов, движение пули, давление",
+    "Изучает полёт пули в воздухе после вылета из ствола",
+    "Изучает устройство прицельных приспособлений",
+    "Изучает поражающее действие осколков гранаты"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "3.3",
+   "sec": 3,
+   "num": 3,
+   "q": "Что такое траектория?",
+   "a": "Траектория — кривая линия, описываемая центром тяжести пули (снаряда) в полёте.",
+   "quiz": [
+    "Кривая линия, описываемая центром тяжести пули (снаряда) в полёте",
+    "Угол возвышения ствола над горизонтом",
+    "Расстояние от стрелка до цели",
+    "Прямая линия от дульного среза до цели"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "3.4",
+   "sec": 3,
+   "num": 4,
+   "q": "Что такое прямой выстрел?",
+   "a": "Прямой выстрел — выстрел, при котором траектория полёта пули (снаряда) на всём протяжении не поднимается выше линии прицеливания над уровнем цели; позволяет поражать цели без изменения установки прицела в пределах дальности прямого выстрела.",
+   "quiz": [
+    "Выстрел, при котором траектория пули на всём протяжении не поднимается выше линии прицеливания над уровнем цели",
+    "Выстрел, при котором пуля рикошетирует от земли",
+    "Выстрел в упор с упором приклада в плечо",
+    "Выстрел с максимальным углом возвышения ствола"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "3.5",
+   "sec": 3,
+   "num": 5,
+   "q": "Кем и когда разработан автомат Калашникова АК-47?",
+   "a": "Автомат Калашникова АК-47 разработан М. Т. Калашниковым в 1947 году; на вооружение принят в 1949 году.",
+   "quiz": [
+    "Ф. В. Токаревым в 1938 г.",
+    "В. А. Дегтярёвым в 1940 г.",
+    "С. И. Мосиным в 1891 г.",
+    "М. Т. Калашниковым в 1947 г. (на вооружение принят в 1949 г.)"
+   ],
+   "correct": 3
+  },
+  {
+   "id": "3.6",
+   "sec": 3,
+   "num": 6,
+   "q": "Чем является автомат Калашникова АК-74 (калибр 5,45)?",
+   "a": "Автомат Калашникова АК-74 — индивидуальное автоматическое стрелковое оружие калибра 5,45×39 мм, принятое на вооружение в 1974 году, предназначенное для поражения живой силы и огневых средств противника.",
+   "quiz": [
+    "Ручной пулемёт калибра 7,62×54 мм",
+    "Индивидуальное автоматическое оружие калибра 5,45×39 мм для поражения живой силы и огневых средств противника",
+    "Самозарядный пистолет калибра 9 мм",
+    "Снайперская винтовка калибра 12,7 мм"
+   ],
+   "correct": 1
+  },
+  {
+   "id": "3.7",
+   "sec": 3,
+   "num": 7,
+   "q": "Прицельная дальность АК-74, м?",
+   "a": "До 1000 м по шкале прицела; это не означает гарантированную эффективную дальность поражения на такой дистанции.",
+   "quiz": [
+    "До 300 м",
+    "До 1500 м",
+    "До 1000 м",
+    "До 500 м"
+   ],
+   "correct": 2
+  },
+  {
+   "id": "3.8",
+   "sec": 3,
+   "num": 8,
+   "q": "Дальность прямого выстрела АК-74?",
+   "a": "Ориентировочно 440 м по грудной фигуре и около 625 м по бегущей фигуре.",
+   "quiz": [
+    "Около 1000 м и 1500 м",
+    "Около 440 м по грудной фигуре и около 625 м по бегущей",
+    "Около 100 м и 150 м",
+    "Около 200 м и 300 м"
+   ],
+   "correct": 1
+  },
+  {
+   "id": "3.9",
+   "sec": 3,
+   "num": 9,
+   "q": "Темп стрельбы, выстр./мин. АК-74?",
+   "a": "Около 600 выстрелов в минуту — технический темп стрельбы.",
+   "quiz": [
+    "Около 600 выстрелов в минуту",
+    "Около 1200 выстрелов в минуту",
+    "Около 100 выстрелов в минуту",
+    "Около 300 выстрелов в минуту"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "3.10",
+   "sec": 3,
+   "num": 10,
+   "q": "Боевая скорострельность, выстр./мин. АК-74?",
+   "a": "Ориентировочно: до 100 выстрелов в минуту очередями и до 40 выстрелов в минуту одиночным огнём.",
+   "quiz": [
+    "До 30 очередями и до 10 одиночным огнём",
+    "До 600 очередями и до 100 одиночным огнём",
+    "До 300 очередями и до 150 одиночным огнём",
+    "До 100 выстрелов очередями и до 40 одиночным огнём"
+   ],
+   "correct": 3
+  },
+  {
+   "id": "3.11",
+   "sec": 3,
+   "num": 11,
+   "q": "Дальность, до которой сохраняется убойное действие пули АК-74, м.?",
+   "a": "В учебных характеристиках обычно указывается до 1350 м.",
+   "quiz": [
+    "До 1350 м",
+    "До 1000 м",
+    "До 500 м",
+    "До 2000 м"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "3.12",
+   "sec": 3,
+   "num": 12,
+   "q": "Время выполнения норматива «Неполная разборка автомата АК-74»?",
+   "a": "Типовые оценки: отлично — 13 с, хорошо — 14 с, удовлетворительно — 17 с. Норматив зависит от действующей таблицы и условий занятия.",
+   "quiz": [
+    "13 / 14 / 17 с (отлично / хорошо / удовлетворительно)",
+    "5 / 7 / 10 с",
+    "7 / 8 / 10 с",
+    "23 / 25 / 30 с"
+   ],
+   "correct": 0,
+   "caveat": "Нормативы могут отличаться в действующей таблице — сверь с методичкой преподавателя."
+  },
+  {
+   "id": "3.13",
+   "sec": 3,
+   "num": 13,
+   "q": "Время выполнения норматива «Неполная сборка автомата АК-74»?",
+   "a": "Типовые оценки: отлично — 23 с, хорошо — 25 с, удовлетворительно — 30 с. Сверяйте с таблицей нормативов, выданной преподавателем.",
+   "quiz": [
+    "15 / 20 / 25 с",
+    "13 / 14 / 17 с",
+    "9 / 10 / 12 с",
+    "23 / 25 / 30 с (отлично / хорошо / удовлетворительно)"
+   ],
+   "correct": 3,
+   "caveat": "Нормативы могут отличаться в действующей таблице — сверь с методичкой преподавателя."
+  },
+  {
+   "id": "3.14",
+   "sec": 3,
+   "num": 14,
+   "q": "Чем является Пистолет Макарова (ПМ)?",
+   "a": "Пистолет Макарова (ПМ) — личное самозарядное оружие калибра 9 мм, предназначенное для поражения противника на коротких дистанциях и для самообороны военнослужащего.",
+   "quiz": [
+    "Револьвер калибра 12,7 мм",
+    "Личный самозарядный пистолет калибра 9 мм для поражения противника на коротких дистанциях и самообороны",
+    "Пулемёт калибра 7,62 мм",
+    "Автомат калибра 5,45 мм для поражения живой силы"
+   ],
+   "correct": 1
+  },
+  {
+   "id": "3.15",
+   "sec": 3,
+   "num": 15,
+   "q": "Дальность, до которой сохраняется убойное действие пули ПМ, м.?",
+   "a": "В учебных характеристиках обычно указывается до 350 м.",
+   "quiz": [
+    "До 50 м",
+    "До 1000 м",
+    "До 350 м",
+    "До 150 м"
+   ],
+   "correct": 2
+  },
+  {
+   "id": "3.16",
+   "sec": 3,
+   "num": 16,
+   "q": "Боевая скорострельность, выстрел/мин. ПМ?",
+   "a": "Около 30 выстрелов в минуту.",
+   "quiz": [
+    "Около 10 выстрелов в минуту",
+    "Около 600 выстрелов в минуту",
+    "Около 30 выстрелов в минуту",
+    "Около 100 выстрелов в минуту"
+   ],
+   "correct": 2
+  },
+  {
+   "id": "3.17",
+   "sec": 3,
+   "num": 17,
+   "q": "Начальная скорость полета пули, м/с ПМ?",
+   "a": "Около 315 м/с.",
+   "quiz": [
+    "Около 100 м/с",
+    "Около 900 м/с",
+    "Около 700 м/с",
+    "Около 315 м/с"
+   ],
+   "correct": 3
+  },
+  {
+   "id": "3.18",
+   "sec": 3,
+   "num": 18,
+   "q": "Время выполнения норматива «Неполная разборка пистолета ПМ»?",
+   "a": "Типовые оценки: отлично — 7 с, хорошо — 8 с, удовлетворительно — 10 с; уточняются по действующей таблице нормативов.",
+   "quiz": [
+    "13 / 14 / 17 с",
+    "7 / 8 / 10 с (отлично / хорошо / удовлетворительно)",
+    "3 / 5 / 7 с",
+    "9 / 10 / 12 с"
+   ],
+   "correct": 1,
+   "caveat": "Нормативы могут отличаться в действующей таблице — сверь с методичкой преподавателя."
+  },
+  {
+   "id": "3.19",
+   "sec": 3,
+   "num": 19,
+   "q": "Время выполнения норматива «Неполная сборка пистолета ПМ»?",
+   "a": "Типовые оценки: отлично — 9 с, хорошо — 10 с, удовлетворительно — 12 с; уточняются по действующей таблице нормативов.",
+   "quiz": [
+    "7 / 8 / 10 с",
+    "5 / 6 / 8 с",
+    "9 / 10 / 12 с (отлично / хорошо / удовлетворительно)",
+    "23 / 25 / 30 с"
+   ],
+   "correct": 2,
+   "caveat": "Нормативы могут отличаться в действующей таблице — сверь с методичкой преподавателя."
+  },
+  {
+   "id": "3.20",
+   "sec": 3,
+   "num": 20,
+   "q": "Назначение и боевые свойства гранатомета РПГ-7?",
+   "a": "РПГ-7 — переносной многоразовый ручной противотанковый гранатомёт. Предназначен прежде всего для борьбы с бронетехникой, а также для поражения укрытий и огневых точек соответствующими типами выстрелов.",
+   "quiz": [
+    "Ручной пулемёт для борьбы с пехотой",
+    "Автоматический станковый гранатомёт для поражения живой силы",
+    "Переносной зенитный ракетный комплекс",
+    "Ручной противотанковый гранатомёт для борьбы с бронетехникой, укрытиями и огневыми точками"
+   ],
+   "correct": 3
+  },
+  {
+   "id": "3.21",
+   "sec": 3,
+   "num": 21,
+   "q": "Прицельная дальность стрельбы из РПГ-7 (РПГ-7Д), м.?",
+   "a": "Для базового прицельного устройства обычно указывается до 500 м; фактическая дальность зависит от типа выстрела и условий.",
+   "quiz": [
+    "До 1000 м",
+    "До 150 м",
+    "До 1500 м",
+    "До 500 м (для базового прицела)"
+   ],
+   "correct": 3
+  },
+  {
+   "id": "3.22",
+   "sec": 3,
+   "num": 22,
+   "q": "Боевая скорострельность РПГ-7 (РПГ-7Д), выстр./мин.?",
+   "a": "Ориентировочно 4–6 выстрелов в минуту.",
+   "quiz": [
+    "10–15 выстрелов в минуту",
+    "4–6 выстрелов в минуту",
+    "30–40 выстрелов в минуту",
+    "1–2 выстрела в минуту"
+   ],
+   "correct": 1
+  },
+  {
+   "id": "3.23",
+   "sec": 3,
+   "num": 23,
+   "q": "Дальность разлета осколков гранаты Ф-1, м.?",
+   "a": "Опасные осколки могут разлетаться на значительное расстояние; в учебных материалах часто указывают до 200 м. Безопасное укрытие обязательно.",
+   "quiz": [
+    "До 50 м",
+    "До 200 м",
+    "До 25 м",
+    "До 500 м"
+   ],
+   "correct": 1
+  },
+  {
+   "id": "3.24",
+   "sec": 3,
+   "num": 24,
+   "q": "Дальность разлета осколков гранаты РГО, м.?",
+   "a": "В учебных материалах часто приводится опасная дальность разлёта отдельных осколков до 100 м; конкретное значение зависит от методики и типа гранаты.",
+   "quiz": [
+    "До 100 м по отдельным осколкам (радиус поражения около 50 м)",
+    "До 350 м",
+    "До 200 м",
+    "До 25 м"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "3.25",
+   "sec": 3,
+   "num": 25,
+   "q": "Дальность разлета осколков гранаты РГД-5, м.?",
+   "a": "Опасная дальность разлёта отдельных осколков гранаты РГД-5 — около 25–30 м (в разных учебных материалах встречается 25 или 30 м).",
+   "quiz": [
+    "До 100 м",
+    "До 200 м",
+    "Около 25–30 м",
+    "До 50 м"
+   ],
+   "correct": 2,
+   "caveat": "В разных методичках указывают 25 или 30 м — сверь с таблицей преподавателя."
+  },
+  {
+   "id": "3.26",
+   "sec": 3,
+   "num": 26,
+   "q": "Дальность разлета осколков гранаты РГН, м.?",
+   "a": "В учебных материалах указывается опасная дальность разлёта отдельных осколков до 25 м; ориентируйтесь на официальное наставление.",
+   "quiz": [
+    "До 50 м",
+    "До 200 м",
+    "До 100 м",
+    "До 25 м"
+   ],
+   "correct": 3
+  },
+  {
+   "id": "4.1",
+   "sec": 4,
+   "num": 1,
+   "q": "Количество видов Вооруженных Сил и родов войск в составе Министерства обороны Российской Федерации?",
+   "a": "Три вида ВС: Сухопутные войска, Воздушно-космические силы, Военно-Морской Флот. Два самостоятельных рода войск: Ракетные войска стратегического назначения и Воздушно-десантные войска.",
+   "quiz": [
+    "3 вида ВС и 3 самостоятельных рода войск",
+    "2 вида ВС и 4 самостоятельных рода войск",
+    "3 вида ВС (СВ, ВКС, ВМФ) и 2 самостоятельных рода войск (РВСН, ВДВ)",
+    "4 вида ВС и 1 самостоятельный род войск"
+   ],
+   "correct": 2
+  },
+  {
+   "id": "4.2",
+   "sec": 4,
+   "num": 2,
+   "q": "Количество военных округов и объединенных стратегических командований в составе Министерства обороны Российской Федерации?",
+   "a": "По действующей структуре в составе Минобороны России пять военных округов: Московский, Ленинградский, Южный, Центральный и Восточный. В ходе реформы 2025–2026 гг. межвидовые объединённые стратегические командования (ОСК) военных округов преобразованы в управления военных округов, а военные округа стали стратегическими территориальными объединениями.",
+   "quiz": [
+    "3 военных округа: Западный, Южный, Восточный",
+    "5 военных округов: Московский, Ленинградский, Южный, Центральный, Восточный",
+    "6 военных округов: Московский, Ленинградский, Северо-Кавказский, Приволжский, Уральский, Восточный",
+    "4 военных округа: Западный, Южный, Центральный, Восточный"
+   ],
+   "correct": 1,
+   "caveat": "Формулировка в старых тестах может быть иной («4 округа и 4 ОСК»); уточни у преподавателя."
+  },
+  {
+   "id": "4.3",
+   "sec": 4,
+   "num": 3,
+   "q": "Количество личного состава в мотострелковом отделении мотострелкового взвода Вооруженных Сил Российской Федерации?",
+   "a": "Обычно около 9–10 военнослужащих; точный штат зависит от типа боевой машины и штата подразделения.",
+   "quiz": [
+    "3–4 военнослужащих",
+    "30–40 военнослужащих",
+    "Около 9–10 военнослужащих (зависит от штата)",
+    "20–25 военнослужащих"
+   ],
+   "correct": 2,
+   "caveat": "Штатная численность зависит от типа отделения (на БМП или БТР) — сверь с методичкой."
+  },
+  {
+   "id": "4.4",
+   "sec": 4,
+   "num": 4,
+   "q": "Основной вид автоматического оружия у военнослужащего рядового состава мотострелкового отделения?",
+   "a": "Автомат семейства Калашникова, обычно АК-74М или более современная штатная модификация.",
+   "quiz": [
+    "Ручной противотанковый гранатомёт",
+    "Автомат семейства Калашникова (как правило, АК-74М и модификации)",
+    "Снайперская винтовка Драгунова",
+    "Пистолет Макарова"
+   ],
+   "correct": 1
+  },
+  {
+   "id": "4.5",
+   "sec": 4,
+   "num": 5,
+   "q": "Виды и наименование боевой техники мотострелкового отделения?",
+   "a": "В зависимости от штата отделение действует на БМП (например, БМП-2/БМП-3) или БТР (например, БТР-82А); в современных подразделениях могут применяться и другие штатные машины.",
+   "quiz": [
+    "Т-90М и БМПТ «Терминатор»",
+    "M2 Bradley и M113",
+    "БМП-2 / БМП-3 или БТР-82А (в зависимости от штата)",
+    "ЗРК «Панцирь-С1» и «Тор-М2»"
+   ],
+   "correct": 2
+  },
+  {
+   "id": "4.6",
+   "sec": 4,
+   "num": 6,
+   "q": "Основные виды общевойскового боя?",
+   "a": "Оборона и наступление.",
+   "quiz": [
+    "Оборона и отступление",
+    "Марш и привал",
+    "Оборона и наступление",
+    "Разведка и охранение"
+   ],
+   "correct": 2
+  },
+  {
+   "id": "4.7",
+   "sec": 4,
+   "num": 7,
+   "q": "Виды искусственных сооружений (укреплений), углублений в грунте, предназначенных для улучшения условий стрельбы и защиты военнослужащего от поражения огнем противника?",
+   "a": "Окопы, траншеи, ходы сообщения, укрытия и блиндажи; простейшие одиночные сооружения — окоп для стрельбы лёжа, с колена и стоя.",
+   "quiz": [
+    "Окопы, траншеи, ходы сообщения, укрытия, блиндажи",
+    "Только минные поля",
+    "Только проволочные заграждения",
+    "Только блиндажи и долговременные огневые точки"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "4.8",
+   "sec": 4,
+   "num": 8,
+   "q": "Что составляет основу инженерных заграждений?",
+   "a": "Минно-взрывные заграждения; также применяются невзрывные заграждения — проволочные, противотанковые рвы, надолбы и другие препятствия.",
+   "quiz": [
+    "Противотанковые рвы",
+    "Лесные завалы и баррикады",
+    "Минно-взрывные заграждения",
+    "Проволочные заграждения"
+   ],
+   "correct": 2
+  },
+  {
+   "id": "4.9",
+   "sec": 4,
+   "num": 9,
+   "q": "Сколько мотопехотных взводов в мотопехотной роте армии США?",
+   "a": "Как правило, три мотопехотных взвода.",
+   "quiz": [
+    "Четыре мотопехотных взвода",
+    "Три мотопехотных взвода",
+    "Пять мотопехотных взводов",
+    "Два мотопехотных взвода"
+   ],
+   "correct": 1
+  },
+  {
+   "id": "4.10",
+   "sec": 4,
+   "num": 10,
+   "q": "Как называется основная боевая машина пехоты мотопехотных подразделений армии США?",
+   "a": "Боевая машина пехоты M2 Bradley.",
+   "quiz": [
+    "Танк M1 Abrams",
+    "Боевая машина пехоты M2 Bradley",
+    "Бронетранспортёр Stryker",
+    "Бронетранспортёр M113"
+   ],
+   "correct": 1
+  },
+  {
+   "id": "5.1",
+   "sec": 5,
+   "num": 1,
+   "q": "В каком году и какой страной впервые было применено оружие массового поражения?",
+   "a": "В учебной классификации первым массовым применением химического оружия обычно считают применение хлора германскими войсками под Ипром (Бельгия) 22 апреля 1915 года.",
+   "quiz": [
+    "Германия, 1915 г., под Верденом (фосген)",
+    "США, 1945 г., Хиросима",
+    "Япония, 1937 г., Нанкин",
+    "Германия, 22 апреля 1915 г., под Ипром (хлор)"
+   ],
+   "correct": 3
+  },
+  {
+   "id": "5.2",
+   "sec": 5,
+   "num": 2,
+   "q": "В каком году и какой страной впервые было применено ядерное оружие?",
+   "a": "США применили атомную бомбу против Хиросимы 6 августа 1945 года и против Нагасаки 9 августа 1945 года.",
+   "quiz": [
+    "США: Токио и Осака в 1945 г.",
+    "СССР: Хиросима и Нагасаки в 1945 г.",
+    "США: Хиросима 6 августа 1945 г. и Нагасаки 9 августа 1945 г.",
+    "Германия: 1944 г., под Лондоном"
+   ],
+   "correct": 2
+  },
+  {
+   "id": "5.3",
+   "sec": 5,
+   "num": 3,
+   "q": "Виды ядерных взрывов?",
+   "a": "Высотный, воздушный, наземный, подземный и подводный.",
+   "quiz": [
+    "Высотный, воздушный, наземный, подземный, подводный",
+    "Точечный, очаговый, площадной",
+    "Только воздушный и наземный",
+    "Ядерный, термоядерный, нейтронный"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "5.4",
+   "sec": 5,
+   "num": 4,
+   "q": "Классификация отравляющих веществ по характеру воздействия на живую силу?",
+   "a": "Нервно-паралитические, кожно-нарывные, удушающие, общеядовитые, раздражающие и психохимические.",
+   "quiz": [
+    "Бактериальные, вирусные, токсинные",
+    "Осколочные, фугасные, кумулятивные",
+    "Только нервно-паралитические и кожно-нарывные",
+    "Нервно-паралитические, кожно-нарывные, удушающие, общеядовитые, раздражающие, психохимические"
+   ],
+   "correct": 3
+  },
+  {
+   "id": "5.5",
+   "sec": 5,
+   "num": 5,
+   "q": "Поражающие факторы ядерного оружия?",
+   "a": "Ударная волна, световое излучение, проникающая радиация, радиоактивное заражение местности и электромагнитный импульс.",
+   "quiz": [
+    "Осколки, мины и взрывные устройства",
+    "Химическое и биологическое заражение",
+    "Только ударная волна и световое излучение",
+    "Ударная волна, световое излучение, проникающая радиация, радиоактивное заражение, электромагнитный импульс"
+   ],
+   "correct": 3
+  },
+  {
+   "id": "5.6",
+   "sec": 5,
+   "num": 6,
+   "q": "Виды специальной обработки после воздействия оружия массового поражения?",
+   "a": "Частичная и полная специальная обработка; различают также санитарную обработку личного состава и специальную обработку вооружения, техники, обмундирования и имущества.",
+   "quiz": [
+    "Только полная",
+    "Первичная и повторная",
+    "Частичная и полная",
+    "Общая и местная"
+   ],
+   "correct": 2
+  },
+  {
+   "id": "5.7",
+   "sec": 5,
+   "num": 7,
+   "q": "Что в себя включает специальная обработка от воздействия оружия массового поражения?",
+   "a": "Дегазацию, дезактивацию и дезинфекцию — в зависимости от вида заражения; санитарная обработка включает удаление опасных веществ с кожи и слизистых и замену/обработку одежды.",
+   "quiz": [
+    "Ремонт и эвакуация техники",
+    "Только дезинфекция и вакцинация",
+    "Только дегазация",
+    "Дегазация, дезактивация и дезинфекция (а также санитарная обработка личного состава)"
+   ],
+   "correct": 3
+  },
+  {
+   "id": "5.8",
+   "sec": 5,
+   "num": 8,
+   "q": "На что подразделяются средства защиты от оружия массового поражения?",
+   "a": "На средства индивидуальной и коллективной защиты.",
+   "quiz": [
+    "На носимые и стационарные",
+    "На химические и радиационные",
+    "На медицинские и технические",
+    "На средства индивидуальной и коллективной защиты"
+   ],
+   "correct": 3
+  },
+  {
+   "id": "5.9",
+   "sec": 5,
+   "num": 9,
+   "q": "На что подразделяются индивидуальные средства защиты от оружия массового поражения?",
+   "a": "На средства защиты органов дыхания и средства защиты кожи.",
+   "quiz": [
+    "На фильтрующие и изолирующие",
+    "На индивидуальные и коллективные",
+    "На противогазы и аптечки",
+    "На средства защиты органов дыхания и средства защиты кожи"
+   ],
+   "correct": 3
+  },
+  {
+   "id": "6.1",
+   "sec": 6,
+   "num": 1,
+   "q": "Что такое военная топография?",
+   "a": "Раздел военной науки, изучающий местность, способы её оценки и ориентирования, а также использование топографических карт и других данных о местности в интересах войск.",
+   "quiz": [
+    "Наука о вооружении и боевой технике",
+    "Наука о движении пуль и снарядов",
+    "Раздел военной науки о местности, способах её оценки, ориентировании и использовании топографических карт",
+    "Наука о военной истории и стратегии"
+   ],
+   "correct": 2
+  },
+  {
+   "id": "6.2",
+   "sec": 6,
+   "num": 2,
+   "q": "Что такое рельеф местности?",
+   "a": "Совокупность неровностей земной поверхности: возвышенностей, понижений, склонов, хребтов, долин и других форм.",
+   "quiz": [
+    "Совокупность неровностей земной поверхности",
+    "Условные знаки на топографической карте",
+    "Разность высот берегов реки",
+    "Совокупность дорог и населённых пунктов"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "6.3",
+   "sec": 6,
+   "num": 3,
+   "q": "Что относится к тактическим свойствам местности?",
+   "a": "Проходимость, условия наблюдения и маскировки, условия ведения огня, защитные свойства, ориентирование и влияние местности на действия подразделений.",
+   "quiz": [
+    "Только количество населённых пунктов",
+    "Только ширина дорог и мостов",
+    "Только глубина ближайшего водоёма",
+    "Проходимость, условия наблюдения и маскировки, условия ведения огня, защитные свойства"
+   ],
+   "correct": 3
+  },
+  {
+   "id": "6.4",
+   "sec": 6,
+   "num": 4,
+   "q": "Как по характеру рельефа подразделяется местность?",
+   "a": "На равнинную, холмистую и горную.",
+   "quiz": [
+    "На равнинную, холмистую и горную",
+    "На сухую и обводнённую",
+    "На плоскую и пересечённую",
+    "На низменную, равнинную и нагорную"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "6.5",
+   "sec": 6,
+   "num": 5,
+   "q": "Что такое скат в топографии?",
+   "a": "Наклонный участок земной поверхности между более высокой и более низкой точками; характеризуется крутизной и направлением.",
+   "quiz": [
+    "Вершина горы",
+    "Углубление с пологими склонами",
+    "Линия, соединяющая точки равной высоты",
+    "Наклонный участок земной поверхности между более высокой и более низкой точками"
+   ],
+   "correct": 3
+  },
+  {
+   "id": "6.6",
+   "sec": 6,
+   "num": 6,
+   "q": "Какие простейшие способы ориентирования на местности без топографической карты?",
+   "a": "По компасу, Солнцу, Полярной звезде, местным предметам и признакам, а также по часам и Солнцу (приближённо)."
+  },
+  {
+   "id": "6.7",
+   "sec": 6,
+   "num": 7,
+   "q": "На какие виды подразделяются ориентиры?",
+   "a": "Ориентиры подразделяются на площадные, линейные и точечные.",
+   "quiz": [
+    "Высотные и низменные",
+    "Видимые и скрытые",
+    "Площадные, линейные и точечные",
+    "Основные и вспомогательные"
+   ],
+   "correct": 2
+  },
+  {
+   "id": "6.8",
+   "sec": 6,
+   "num": 8,
+   "q": "Что называется магнитным азимутом?",
+   "a": "Горизонтальный угол, отсчитываемый по ходу часовой стрелки от северного направления магнитного меридиана до направления на предмет; от 0° до 360°.",
+   "quiz": [
+    "Расстояние на карте, выраженное в градусах",
+    "Угол между направлением на север и на юг",
+    "Угол от северного направления километровой сетки до заданного направления",
+    "Горизонтальный угол от северного направления магнитного меридиана по ходу часовой стрелки до направления на предмет"
+   ],
+   "correct": 3
+  },
+  {
+   "id": "6.9",
+   "sec": 6,
+   "num": 9,
+   "q": "Что называется топографической картой?",
+   "a": "Подробное, уменьшенное и обобщённое изображение земной поверхности на плоскости в определённом масштабе и условных знаках.",
+   "quiz": [
+    "Подробное уменьшенное и обобщённое изображение земной поверхности на плоскости в масштабе и условных знаках",
+    "Рисунок местности от руки",
+    "Список высот и координат населённых пунктов",
+    "Схема маршрута без масштаба и условных знаков"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "6.10",
+   "sec": 6,
+   "num": 10,
+   "q": "Что называется дирекционным углом в топографии?",
+   "a": "Угол, отсчитываемый по ходу часовой стрелки от северного направления линии координатной (километровой) сетки до заданного направления; от 0° до 360°.",
+   "quiz": [
+    "Угол от северного направления линии координатной (километровой) сетки по ходу часовой стрелки до заданного направления",
+    "Угол между двумя точками на карте",
+    "Превышение одной точки местности над другой",
+    "Угол от северного направления магнитного меридиана до предмета"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "7.1",
+   "sec": 7,
+   "num": 1,
+   "q": "Что является предметом изучения дисциплины «Медицинское обеспечение»?",
+   "a": "Организация медицинской помощи личному составу, сохранение здоровья и боеспособности, профилактика заболеваний, оказание первой помощи и медицинская эвакуация."
+  },
+  {
+   "id": "7.2",
+   "sec": 7,
+   "num": 2,
+   "q": "Что такое комплекс медицинского обеспечения?",
+   "a": "Совокупность лечебно-профилактических, санитарно-гигиенических, противоэпидемических и эвакуационных мероприятий, направленных на сохранение здоровья и восстановление боеспособности личного состава."
+  },
+  {
+   "id": "7.3",
+   "sec": 7,
+   "num": 3,
+   "q": "Что такое санитарно-противоэпидемические (профилактические) мероприятия?",
+   "a": "Меры по предупреждению возникновения и распространения инфекционных заболеваний: наблюдение, вакцинация, санитарная обработка, дезинфекция, изоляция заболевших и контроль условий размещения и питания."
+  },
+  {
+   "id": "7.4",
+   "sec": 7,
+   "num": 4,
+   "q": "Сколько групп крови у человека?",
+   "a": "Четыре основные группы системы AB0: I (0), II (A), III (B), IV (AB). Дополнительно учитывается резус-фактор.",
+   "quiz": [
+    "Две основные группы",
+    "Пять основных групп",
+    "Четыре основные группы: I (0), II (A), III (B), IV (AB)",
+    "Три основные группы"
+   ],
+   "correct": 2
+  },
+  {
+   "id": "7.5",
+   "sec": 7,
+   "num": 5,
+   "q": "Сколько кругов кровообращения у человека?",
+   "a": "Два: большой и малый (лёгочный).",
+   "quiz": [
+    "Четыре",
+    "Три",
+    "Два: большой и малый (лёгочный)",
+    "Один"
+   ],
+   "correct": 2
+  },
+  {
+   "id": "7.6",
+   "sec": 7,
+   "num": 6,
+   "q": "Что относится к табельным средствам индивидуальной медицинской защиты?",
+   "a": "К табельным средствам индивидуальной медицинской защиты (оказания первой помощи) относятся: аптечка индивидуальная (АИ-2, АИ-4), пакет перевязочный индивидуальный (ППИ), индивидуальный противохимический пакет (ИПП-8, ИПП-10, ИПП-11).",
+   "quiz": [
+    "Противогаз и респиратор",
+    "Только аптечка индивидуальная АИ-2",
+    "Аптечка индивидуальная (АИ-2, АИ-4), пакет перевязочный индивидуальный (ППИ), индивидуальный противохимический пакет (ИПП-8/10/11)",
+    "Только бинт и кровоостанавливающий жгут"
+   ],
+   "correct": 2
+  },
+  {
+   "id": "7.7",
+   "sec": 7,
+   "num": 7,
+   "q": "Перечислите признаки остановки сердца.",
+   "a": "Классические признаки остановки сердца (клинической смерти): отсутствие сознания; отсутствие пульса на сонной и бедренной артериях; отсутствие дыхания (или редкое агональное дыхание); отсутствие сердечных тонов; зрачки расширены и не реагируют на свет; бледность или синюшность кожи. Современный алгоритм для непрофессионала: не тратить время на проверку пульса — ориентироваться на отсутствие сознания и нормального дыхания; при сомнении начинать СЛР.",
+   "caveat": "В тестах могут ждать классические признаки (пульс, зрачки); современный алгоритм для непрофессионала — без проверки пульса."
+  },
+  {
+   "id": "7.8",
+   "sec": 7,
+   "num": 8,
+   "q": "В какой последовательности необходимо проводить реанимационные мероприятия?",
+   "a": "Обеспечить безопасность, проверить реакцию и нормальное дыхание, вызвать 112/скорую и попросить принести AED, начать СЛР: 30 надавливаний на центр грудной клетки и 2 вдоха (если обучены); подключить AED и выполнять его команды. Если вдохи невозможны — непрерывные компрессии.",
+   "quiz": [
+    "Сначала доставить пострадавшего в часть, затем начать СЛР",
+    "Дать таблетку и уложить пострадавшего спать",
+    "Сразу начать ИВЛ, не проверяя дыхание",
+    "Обеспечить безопасность → проверить сознание и нормальное дыхание → вызвать 112 и позвать помощь/AED → СЛР 30:2 (или непрерывные компрессии) → AED"
+   ],
+   "correct": 3
+  },
+  {
+   "id": "7.9",
+   "sec": 7,
+   "num": 9,
+   "q": "Какая кровопотеря является угрожающей для жизни взрослого человека?",
+   "a": "Ориентировочно потеря 30–40% объёма циркулирующей крови (примерно 1,5–2 л у взрослого) опасна для жизни; при массивном наружном кровотечении угроза возникает значительно раньше. Требуется немедленная помощь.",
+   "quiz": [
+    "Около 30–40% ОЦК (примерно 1,5–2 л у взрослого) — ориентировочно",
+    "Около 15% ОЦК (0,7–1 л)",
+    "Около 5–10% ОЦК (0,3–0,5 л)",
+    "Около 60–70% ОЦК (3–4 л)"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "8.1",
+   "sec": 8,
+   "num": 1,
+   "q": "Какие страны изначально входили в объединения ведущих экономик развивающихся стран БРИКС?",
+   "a": "Изначально формат БРИК включал Бразилию, Россию, Индию и Китай. Южно-Африканская Республика присоединилась в декабре 2010 года, после чего закрепилось название БРИКС.",
+   "quiz": [
+    "Бразилия, Россия, Индия, Китай и ЮАР с самого начала",
+    "Россия, Индия, Китай, Мексика",
+    "Бразилия, Россия, Индонезия, Китай",
+    "Бразилия, Россия, Индия, Китай; ЮАР присоединилась в декабре 2010 г."
+   ],
+   "correct": 3
+  },
+  {
+   "id": "8.2",
+   "sec": 8,
+   "num": 2,
+   "q": "По каким основным направлениям осуществляется военно- политическая работа?",
+   "a": "Основные направления военно-политической работы (Приказ Минобороны России от 28.12.2021 № 803): военно-политическая пропаганда и агитация; военно-патриотическая работа; военно-социальная работа; культурно-досуговая работа; духовно-просветительская работа и работа с верующими военнослужащими; работа по поддержанию (укреплению) правопорядка и воинской дисциплины.",
+   "caveat": "Формулировки направлений могут отличаться в зависимости от редакции приказа и методички."
+  },
+  {
+   "id": "9.1",
+   "sec": 9,
+   "num": 1,
+   "q": "Что предусматривает воинская обязанность граждан Российской Федерации?",
+   "a": "Воинский учёт, обязательную подготовку к военной службе, призыв и прохождение службы по призыву, пребывание в запасе, призыв на военные сборы и их прохождение.",
+   "quiz": [
+    "Воинский учёт, обязательная подготовка к службе, призыв и служба по призыву, пребывание в запасе, военные сборы",
+    "Только служба по контракту",
+    "Только пребывание в запасе после увольнения",
+    "Только призыв в 18 лет"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "9.2",
+   "sec": 9,
+   "num": 2,
+   "q": "Какого возраста граждане подлежат призыву на военную службу?",
+   "a": "Мужчины в возрасте от 18 до 30 лет, не пребывающие в запасе, если у них нет законных оснований для освобождения или отсрочки.",
+   "quiz": [
+    "От 16 до 25 лет",
+    "От 20 до 35 лет",
+    "От 18 до 30 лет",
+    "От 18 до 27 лет"
+   ],
+   "correct": 2
+  },
+  {
+   "id": "9.3",
+   "sec": 9,
+   "num": 3,
+   "q": "Какие граждане не подлежат призыву на военную службу?",
+   "a": "По ст. 23 Федерального закона № 53-ФЗ «О воинской обязанности и военной службе»:\n• НЕ подлежат призыву: отбывающие наказание в виде обязательных или исправительных работ, ограничения свободы, ареста или лишения свободы; имеющие неснятую или непогашенную судимость; находящиеся под дознанием, предварительным следствием или в отношении которых уголовное дело передано в суд.\n• ОСВОБОЖДАЮТСЯ от призыва: признанные ограниченно годными к военной службе; проходящие или прошедшие военную службу в РФ; проходящие или прошедшие альтернативную гражданскую службу; прошедшие военную службу в другом государстве; участники добровольческих формирований (при условиях, установленных законом).\n• ИМЕЮТ ПРАВО на освобождение от призыва: граждане, имеющие учёную степень; сыновья и родные братья военнослужащих, погибших при исполнении обязанностей военной службы по призыву.\n• Признанные не годными к военной службе освобождаются от исполнения воинской обязанности.",
+   "quiz": [
+    "Имеющие неснятую или непогашенную судимость, отбывающие наказание, находящиеся под следствием или судом",
+    "Признанные ограниченно годными к военной службе",
+    "Имеющие учёную степень",
+    "Сыновья и родные братья погибших призывников"
+   ],
+   "correct": 0,
+   "caveat": "Не путай категории: «не подлежат призыву», «освобождаются от призыва» и «имеют право на освобождение»."
+  },
+  {
+   "id": "9.4",
+   "sec": 9,
+   "num": 4,
+   "q": "Какие сроки призыва граждан на военную службу, не пребывающих в запасе?",
+   "a": "Призывные мероприятия (медицинское освидетельствование, профотбор и заседания комиссии) проводятся в течение календарного года. Отправка призванных к месту службы — два раза в год: с 1 апреля по 15 июля и с 1 октября по 31 декабря. Для отдельных категорий граждан предусмотрены специальные сроки.",
+   "quiz": [
+    "Только весенний и осенний призыв по три месяца",
+    "Призывные мероприятия — в течение всего календарного года; отправка — 1 апреля–15 июля и 1 октября–31 декабря",
+    "Круглогодично, отправка в любой день года",
+    "С 1 января по 31 декабря одним потоком"
+   ],
+   "correct": 1,
+   "caveat": "С 1 января 2026 г. призывные мероприятия проводятся круглогодично; старые конспекты могут говорить только о весеннем и осеннем призывах."
+  },
+  {
+   "id": "9.5",
+   "sec": 9,
+   "num": 5,
+   "q": "Какие решения принимает призывная комиссия в отношении граждан, не пребывающих в запасе, при призыве их на военную службу?",
+   "a": "О призыве на военную службу; о направлении на альтернативную гражданскую службу; о предоставлении отсрочки; об освобождении от призыва или от исполнения воинской обязанности; о зачислении в запас; а также иные решения, предусмотренные законом.",
+   "quiz": [
+    "Только о призыве или предоставлении отсрочки",
+    "О назначении на офицерскую должность",
+    "О призыве, направлении на АГС, предоставлении отсрочки, освобождении от призыва или воинской обязанности, зачислении в запас",
+    "О награждении государственными наградами"
+   ],
+   "correct": 2
+  },
+  {
+   "id": "9.6",
+   "sec": 9,
+   "num": 6,
+   "q": "Какой возраст граждан, пребывающих в запасе: солдаты, матросы, сержанты, старшины, прапорщики и мичманы первого, второго, третьего разрядов?",
+   "a": "Для солдат, матросов, сержантов, старшин, прапорщиков и мичманов: I разряд — до 40 лет, II разряд — до 50 лет, III разряд — до 55 лет (статья 53 Федерального закона № 53-ФЗ).",
+   "quiz": [
+    "I — до 45 лет, II — до 55 лет, III — до 60 лет",
+    "I разряд — до 40 лет, II — до 50 лет, III — до 55 лет",
+    "I — до 35 лет, II — до 45 лет, III — до 50 лет",
+    "I — до 30 лет, II — до 40 лет, III — до 50 лет"
+   ],
+   "correct": 1
+  },
+  {
+   "id": "10.1",
+   "sec": 10,
+   "num": 1,
+   "q": "Практическое выполнение нормативов «Неполная разборка автомата АК-74» и «Сборка оружия после неполной разборки АК-74» (Н-ОП-13, Н-ОП-14).",
+   "a": "Норматив Н-ОП-13 «Неполная разборка АК-74» и Н-ОП-14 «Сборка после неполной разборки». Типовые оценки: разборка — 13 / 14 / 17 с, сборка — 23 / 25 / 30 с (отлично / хорошо / удовлетворительно; сверь с таблицей преподавателя). Отрабатывается только на учебном (разряженном) оружии под контролем руководителя: проверить безопасное направление ствола, отсутствие патрона в патроннике и магазине, выполнять приёмы по наставлению.",
+   "caveat": "Нормативы и порядок выполнения — по действующей таблице и командам руководителя занятия."
+  },
+  {
+   "id": "10.2",
+   "sec": 10,
+   "num": 2,
+   "q": "Выполнение норматива «Снаряжение магазина автомата АК-74 патронами».",
+   "a": "Снаряжение магазина АК-74 патронами выполняется на учебном месте с учебными патронами под контролем инструктора. Соблюдать установленный порядок снаряжения, не направлять оружие на людей и не использовать боевые патроны вне установленного занятия."
+  },
+  {
+   "id": "10.3",
+   "sec": 10,
+   "num": 3,
+   "q": "Снаряжение магазина ПМ патронами.",
+   "a": "Отрабатывается с учебными патронами под руководством преподавателя. Соблюдать правила обращения с оружием и не допускать попадания посторонних предметов в магазин."
+  },
+  {
+   "id": "10.4",
+   "sec": 10,
+   "num": 4,
+   "q": "Выполнение норматива Н-РХБЗ-1: надевание противогаза или респиратора.",
+   "a": "По команде задержать дыхание, закрыть глаза, снять головной убор (при необходимости), быстро надеть лицевую часть противогаза (маску), расправить её, сделать резкий выдох для удаления заражённого воздуха и восстановить дыхание, надеть головной убор. Для респиратора — надеть и проверить герметичность по инструкции к модели; точная последовательность зависит от средства защиты и отрабатывается по нормативу."
+  },
+  {
+   "id": "10.5",
+   "sec": 10,
+   "num": 5,
+   "q": "Выполнение норматива по ВМП № 2: наложение резинового кровоостанавливающего жгута на бедро (плечо).",
+   "a": "При массивном кровотечении из конечности наложить жгут выше раны (между раной и туловищем), не на сустав; затянуть до остановки кровотечения, зафиксировать и обязательно указать время наложения на видном месте. Не закрывать жгут одеждой. Вызвать экстренную помощь; не ослаблять и не снимать жгут самостоятельно."
+  }
+ ],
+ "meta": {
+  "count": 116,
+  "theory": 111,
+  "practical": 5,
+  "date": "17.12.2026"
+ }
+};
+</script>
+<script>
+(function () {
+  'use strict';
+
+  var DATA = window.__OVP_DATA__;
+  var SECTIONS = DATA.sections;
+  var QUESTIONS = DATA.questions;
+  var BY_ID = {};
+  QUESTIONS.forEach(function (q) { BY_ID[q.id] = q; });
+
+  var KEY_MARKS = 'ovp.marks.v1';
+  var KEY_QSTATS = 'ovp.qstats.v1';
+  var KEY_HISTORY = 'ovp.history.v1';
+  var KEY_THEME = 'ovp.theme.v1';
+  var VIEWS = ['study', 'test', 'ticket', 'stats'];
+  var LETTERS = ['А', 'Б', 'В', 'Г'];
+
+  function esc(value) {
+    return String(value == null ? '' : value).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  function plural(n, one, few, many) {
+    var n10 = n % 10;
+    var n100 = n % 100;
+    if (n10 === 1 && n100 !== 11) return one;
+    if (n10 >= 2 && n10 <= 4 && (n100 < 10 || n100 >= 20)) return few;
+    return many;
+  }
+
+  function questionsLabel(n) {
+    return n + ' ' + plural(n, 'вопрос', 'вопроса', 'вопросов');
+  }
+
+  function pad2(n) { return String(n).padStart(2, '0'); }
+
+  function fmtClock(sec) {
+    sec = Math.max(0, Math.round(Number(sec) || 0));
+    var h = Math.floor(sec / 3600);
+    var m = Math.floor((sec % 3600) / 60);
+    var s = sec % 60;
+    return h > 0 ? h + ':' + pad2(m) + ':' + pad2(s) : pad2(m) + ':' + pad2(s);
+  }
+
+  function pct(part, total) {
+    if (!total) return 0;
+    return Math.round((Number(part) || 0) * 100 / total);
+  }
+
+  function fmtDate(ts) {
+    try {
+      return new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }).format(new Date(ts));
+    } catch (e) {
+      return new Date(ts).toLocaleString('ru-RU');
+    }
+  }
+
+  function shuffle(arr) {
+    for (var i = arr.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = arr[i];
+      arr[i] = arr[j];
+      arr[j] = tmp;
+    }
+    return arr;
+  }
+
+  var store = {
+    get: function (key, fallback) {
+      try {
+        var raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    },
+    set: function (key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+        return true;
+      } catch (e) {
+        return false;
+      }
+    },
+    remove: function (key) {
+      try { localStorage.removeItem(key); } catch (e) { /* хранилище недоступно — работаем в памяти */ }
+    }
+  };
+
+  // --- Загрузка и проверка сохранённого прогресса ---
+  var marks = store.get(KEY_MARKS, {});
+  if (!marks || typeof marks !== 'object' || Array.isArray(marks)) marks = {};
+  Object.keys(marks).forEach(function (id) {
+    if (!BY_ID[id] || (marks[id] !== 'known' && marks[id] !== 'repeat')) delete marks[id];
+  });
+
+  var qstats = store.get(KEY_QSTATS, {});
+  if (!qstats || typeof qstats !== 'object' || Array.isArray(qstats)) qstats = {};
+  Object.keys(qstats).forEach(function (id) {
+    var st = qstats[id];
+    if (!BY_ID[id] || !st || typeof st !== 'object') {
+      delete qstats[id];
+    } else {
+      qstats[id] = { ok: Number(st.ok) || 0, bad: Number(st.bad) || 0, last: Number(st.last) || 0 };
+    }
+  });
+
+  var attempts = store.get(KEY_HISTORY, []);
+  if (!Array.isArray(attempts)) attempts = [];
+  attempts = attempts.filter(function (h) {
+    return h && typeof h === 'object' && (h.type === 'test' || h.type === 'ticket') &&
+      Number.isFinite(Number(h.ok)) && Number.isFinite(Number(h.total)) && Number(h.total) > 0;
+  }).map(function (h) {
+    var item = {
+      type: h.type,
+      ts: Number(h.ts) || Date.now(),
+      ok: Math.max(0, Math.min(Number(h.ok) || 0, Number(h.total) || 0)),
+      total: Number(h.total) || 1,
+      seconds: Math.max(0, Number(h.seconds) || 0),
+      section: h.type === 'test' && h.section ? Number(h.section) : null
+    };
+    if (h.mode === 'errors') item.mode = 'errors';
+    return item;
+  }).slice(0, 50);
+
+  function saveMarks() { store.set(KEY_MARKS, marks); }
+  function saveQstats() { store.set(KEY_QSTATS, qstats); }
+  function saveAttempts() { store.set(KEY_HISTORY, attempts); }
+
+  function recordAnswer(q, isOk) {
+    var st = qstats[q.id] || { ok: 0, bad: 0, last: 0 };
+    if (isOk) st.ok += 1; else st.bad += 1;
+    st.last = Date.now();
+    qstats[q.id] = st;
+    saveQstats();
+  }
+
+  function pushAttempt(entry) {
+    attempts.unshift(entry);
+    if (attempts.length > 50) attempts = attempts.slice(0, 50);
+    saveAttempts();
+  }
+
+  // --- Тема ---
+  var themeMeta = document.querySelector('meta[name="theme-color"]');
+  function applyTheme(theme) {
+    var t = theme === 'dark' ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', t);
+    if (themeMeta) themeMeta.setAttribute('content', t === 'dark' ? '#0e1320' : '#f3f5fa');
+    var icon = document.getElementById('themeIcon');
+    if (icon) {
+      icon.innerHTML = t === 'dark'
+        ? '<path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/>'
+        : '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>';
+    }
+  }
+
+  var savedTheme = null;
+  try { savedTheme = localStorage.getItem(KEY_THEME); } catch (e) { /* ignore */ }
+  var theme = (savedTheme === 'dark' || savedTheme === 'light')
+    ? savedTheme
+    : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  applyTheme(theme);
+
+  var themeToggle = document.getElementById('themeToggle');
+  if (themeToggle) {
+    themeToggle.addEventListener('click', function () {
+      theme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      applyTheme(theme);
+      try { localStorage.setItem(KEY_THEME, theme); } catch (e) { /* ignore */ }
+    });
+  }
+
+  // --- Уведомления ---
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(text) {
+    if (!toastEl) return;
+    toastEl.textContent = text;
+    toastEl.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2100);
+  }
+
+  // --- Навигация ---
+  var currentView = null;
+  var study = { sec: 'all', filter: 'all', idx: 0, revealed: false };
+  var studyStripScroll = 0;
+
+  function caveatHTML(text) {
+    return '<div class="caveat"><span class="caveat-icon" aria-hidden="true">⚠</span><strong>Сверить с методичкой.</strong> ' + esc(text) + '</div>';
+  }
+
+  // =====================================================================
+  // УЧЁБА
+  // =====================================================================
+  function sectionPool(sec) {
+    if (sec === 'all') return QUESTIONS.slice();
+    var n = Number(sec);
+    return QUESTIONS.filter(function (q) { return q.sec === n; });
+  }
+
+  function studyDeck() {
+    var pool = sectionPool(study.sec);
+    return pool.filter(function (q) {
+      if (study.filter === 'repeat') return marks[q.id] === 'repeat';
+      if (study.filter === 'known') return marks[q.id] === 'known';
+      if (study.filter === 'new') return !marks[q.id];
+      if (study.filter === 'caveat') return !!q.caveat;
+      return true;
+    });
+  }
+
+  function studyEmptyMessage() {
+    if (study.filter === 'repeat') return 'Нажми «Повторить» на сложных карточках в учёбе — они появятся здесь для быстрого повторения.';
+    if (study.filter === 'known') return 'Отмечай «Знаю» те вопросы, которые уже уверенно отвечаешь.';
+    if (study.filter === 'new') return 'Все вопросы в выбранной колоде уже отмечены. Сними отметку или выбери другой фильтр.';
+    if (study.filter === 'caveat') return 'В этой колоде нет вопросов с пометкой «сверить». Выбери «Все разделы» или другой раздел.';
+    return 'В этой колоде пока нет вопросов.';
+  }
+
+  function renderStudy() {
+    var root = document.getElementById('view-study');
+    var oldStrip = document.getElementById('studySections');
+    if (oldStrip) studyStripScroll = oldStrip.scrollLeft;
+
+    var deck = studyDeck();
+    if (deck.length === 0) {
+      study.idx = 0;
+    } else if (study.idx >= deck.length) {
+      study.idx = deck.length - 1;
+    } else if (study.idx < 0) {
+      study.idx = 0;
+    }
+
+    var total = QUESTIONS.length;
+    var knownTotal = QUESTIONS.filter(function (q) { return marks[q.id] === 'known'; }).length;
+    var pool = sectionPool(study.sec);
+    var poolCounts = {
+      all: pool.length,
+      repeat: pool.filter(function (q) { return marks[q.id] === 'repeat'; }).length,
+      known: pool.filter(function (q) { return marks[q.id] === 'known'; }).length,
+      new: pool.filter(function (q) { return !marks[q.id]; }).length,
+      caveat: pool.filter(function (q) { return !!q.caveat; }).length
+    };
+
+    var subtitle = study.sec === 'all'
+      ? 'Все разделы · ' + questionsLabel(total)
+      : study.sec + '. ' + SECTIONS.filter(function (s) { return String(s.id) === String(study.sec); })[0].title + ' · ' + questionsLabel(pool.length);
+
+    var chips = '<button type="button" class="chip' + (study.sec === 'all' ? ' active' : '') + '" data-action="study-sec" data-sec="all" aria-pressed="' + (study.sec === 'all') + '">Все</button>';
+    SECTIONS.forEach(function (s) {
+      var active = String(study.sec) === String(s.id);
+      chips += '<button type="button" class="chip' + (active ? ' active' : '') + '" data-action="study-sec" data-sec="' + s.id + '" aria-pressed="' + active + '" title="' + esc(s.title) + '">' + s.id + ' · ' + esc(s.short) + '</button>';
+    });
+
+    var filterOptions = [
+      ['all', 'Все вопросы (' + poolCounts.all + ')'],
+      ['repeat', 'Повторить (' + poolCounts.repeat + ')'],
+      ['known', 'Знаю (' + poolCounts.known + ')'],
+      ['new', 'Без отметки (' + poolCounts.new + ')'],
+      ['caveat', 'С пометкой «сверить» (' + poolCounts.caveat + ')']
+    ].map(function (item) {
+      return '<option value="' + item[0] + '"' + (study.filter === item[0] ? ' selected' : '') + '>' + item[1] + '</option>';
+    }).join('');
+
+    var deckInfo = deck.length
+      ? questionsLabel(deck.length) + ' в колоде'
+      : 'Колода пуста';
+
+    var cardHtml;
+    if (deck.length === 0) {
+      cardHtml = '<div class="card empty-state">' +
+        '<div class="empty-icon" aria-hidden="true">📭</div>' +
+        '<h3>Здесь пока пусто</h3>' +
+        '<p>' + esc(studyEmptyMessage()) + '</p>' +
+        '<button type="button" class="btn btn-soft" data-action="study-reset-filters">Сбросить фильтр и раздел</button>' +
+        '</div>';
+    } else {
+      var q = deck[study.idx];
+      var mark = marks[q.id];
+      var badges = '<span class="badge badge-sec">Раздел ' + q.sec + ' · Вопрос ' + q.num + '</span>';
+      if (q.caveat) badges += '<span class="badge badge-warn" title="' + esc(q.caveat) + '">⚠ Сверить</span>';
+      if (mark === 'known') badges += '<span class="badge badge-ok">✓ Знаю</span>';
+      if (mark === 'repeat') badges += '<span class="badge badge-rep">↻ Повторить</span>';
+
+      var body = '';
+      if (!study.revealed) {
+        body = '<button type="button" class="btn btn-reveal" data-action="study-reveal">Показать ответ</button>';
+      } else {
+        body = '<div class="answer-box"><div class="answer-label">Ответ</div><p class="answer-text">' + esc(q.a) + '</p></div>' +
+          (q.caveat ? caveatHTML(q.caveat) : '') +
+          '<div class="rate-row">' +
+          '<button type="button" class="btn btn-success" data-action="study-rate" data-rate="known">✓ Знаю</button>' +
+          '<button type="button" class="btn btn-warn" data-action="study-rate" data-rate="repeat">↻ Повторить</button>' +
+          '</div>' +
+          (mark ? '<div class="study-unmark"><button type="button" class="link-btn" data-action="study-unmark">Снять отметку</button></div>' : '');
+      }
+
+      cardHtml = '<div class="card q-card">' +
+        '<div class="q-meta">' + badges + '</div>' +
+        '<h2 class="q-text">' + esc(q.q) + '</h2>' +
+        body +
+        '</div>' +
+        '<div class="card-nav">' +
+        '<button type="button" class="btn btn-outline" data-action="study-prev"' + (deck.length < 2 ? ' disabled' : '') + ' aria-label="Предыдущий вопрос">← Назад</button>' +
+        '<span class="counter">' + (study.idx + 1) + ' / ' + deck.length + '</span>' +
+        '<button type="button" class="btn btn-outline" data-action="study-next"' + (deck.length < 2 ? ' disabled' : '') + ' aria-label="Следующий вопрос">Далее →</button>' +
+        '</div>';
+    }
+
+    root.innerHTML = '<div class="view-head">' +
+      '<div><p class="eyebrow">Режим · Карточки</p><h1 id="studyTitle">Учёба</h1>' +
+      '<p class="subtitle">' + esc(subtitle) + '</p></div>' +
+      '<div class="stat-pill" title="Отмечено «Знаю» из всех вопросов">Знаю <strong>' + knownTotal + ' / ' + total + '</strong></div>' +
+      '</div>' +
+      '<div class="section-strip" id="studySections" role="group" aria-label="Раздел">' + chips + '</div>' +
+      '<div class="toolbar">' +
+      '<label class="field"><span>Показать</span><select id="studyFilter" aria-label="Фильтр карточек">' + filterOptions + '</select></label>' +
+      '<span class="muted small" id="studyDeckInfo">' + deckInfo + '</span>' +
+      '</div>' +
+      cardHtml;
+
+    var newStrip = document.getElementById('studySections');
+    if (newStrip) newStrip.scrollLeft = studyStripScroll;
+  }
+
+  function rateStudy(status) {
+    var deck = studyDeck();
+    if (!deck.length) return;
+    var q = deck[study.idx];
+    if (!q) return;
+
+    marks[q.id] = status;
+    saveMarks();
+
+    var newDeck = studyDeck();
+    var pos = newDeck.findIndex(function (x) { return x.id === q.id; });
+    if (pos !== -1) {
+      study.idx = newDeck.length > 1 ? (pos + 1) % newDeck.length : 0;
+    } else {
+      study.idx = Math.min(study.idx, Math.max(0, newDeck.length - 1));
+    }
+    study.revealed = false;
+    renderStudy();
+    window.scrollTo(0, 0);
+  }
+
+  function moveStudy(delta) {
+    var deck = studyDeck();
+    if (deck.length < 2) return;
+    study.idx = (study.idx + delta + deck.length) % deck.length;
+    study.revealed = false;
+    renderStudy();
+    window.scrollTo(0, 0);
+  }
+
+  function studyResetFilters() {
+    study.sec = 'all';
+    study.filter = 'all';
+    study.idx = 0;
+    study.revealed = false;
+    renderStudy();
+    window.scrollTo(0, 0);
+  }
+
+  // =====================================================================
+  // ТЕСТ
+  // =====================================================================
+  var testSetup = { sec: 'all', count: 10 };
+  var test = null;
+  var testTimer = null;
+
+  function testPool(sec) {
+    return sec === 'all' ? QUESTIONS.slice() : QUESTIONS.filter(function (q) { return q.sec === Number(sec); });
+  }
+
+  function testCountOptions(avail) {
+    if (avail <= 10) return [avail];
+    var nums = [10, 20, 30, 40].filter(function (n) { return n < avail; });
+    nums.push(avail);
+    return nums;
+  }
+
+  function stopTestTimer() {
+    if (testTimer !== null) {
+      clearInterval(testTimer);
+      testTimer = null;
+    }
+  }
+
+  function tickTest() {
+    if (!test || test.finished) return;
+    var el = document.getElementById('testTimer');
+    if (el) el.textContent = fmtClock((Date.now() - test.start) / 1000);
+  }
+
+  function itemAnswered(it) {
+    var q = BY_ID[it.id];
+    return q && q.quiz ? it.chosen !== null : it.self !== null;
+  }
+
+  function itemCorrect(it) {
+    var q = BY_ID[it.id];
+    if (!q) return false;
+    return q.quiz ? it.chosen === q.correct : it.self === true;
+  }
+
+  function renderTest() {
+    var root = document.getElementById('view-test');
+    if (!test) {
+      renderTestSetup(root);
+    } else if (test.finished) {
+      renderTestResult(root);
+    } else {
+      renderTestSession(root);
+    }
+  }
+
+  function renderTestSetup(root) {
+    var pool = testPool(testSetup.sec);
+    var nums = testCountOptions(pool.length);
+    if (!nums.includes(Number(testSetup.count))) testSetup.count = nums[0];
+
+    var secOptions = '<option value="all"' + (testSetup.sec === 'all' ? ' selected' : '') + '>Все разделы (' + QUESTIONS.length + ')</option>';
+    SECTIONS.forEach(function (s) {
+      var count = QUESTIONS.filter(function (q) { return q.sec === s.id; }).length;
+      secOptions += '<option value="' + s.id + '"' + (String(testSetup.sec) === String(s.id) ? ' selected' : '') + '>' + s.id + '. ' + esc(s.title) + ' (' + count + ')</option>';
+    });
+
+    var countOptions = nums.map(function (n) {
+      var label = (n === pool.length && pool.length > 10) ? 'Все (' + n + ')' : questionsLabel(n);
+      return '<option value="' + n + '"' + (Number(testSetup.count) === n ? ' selected' : '') + '>' + label + '</option>';
+    }).join('');
+
+    var quizCount = QUESTIONS.filter(function (q) { return !!q.quiz; }).length;
+    var openCount = QUESTIONS.length - quizCount;
+
+    var lastTest = null;
+    for (var i = 0; i < attempts.length; i++) {
+      if (attempts[i].type === 'test') { lastTest = attempts[i]; break; }
+    }
+    var lastLine = lastTest
+      ? '<div class="last-result-line">Последний тест: <strong>' + lastTest.ok + ' / ' + lastTest.total + '</strong> (' + pct(lastTest.ok, lastTest.total) + '%) · ' + esc(fmtDate(lastTest.ts)) + '</div>'
+      : '';
+
+    root.innerHTML = '<div class="view-head">' +
+      '<div><p class="eyebrow">Режим · Проверка</p><h1 id="testTitle">Тест</h1>' +
+      '<p class="subtitle">Выбери раздел и количество вопросов. Вопросы с вариантами проверяются автоматически, открытые — по эталону и самооценке.</p></div>' +
+      '</div>' +
+      '<div class="card setup-card">' +
+      '<div class="form-grid">' +
+      '<label class="field"><span>Раздел</span><select id="testSec">' + secOptions + '</select></label>' +
+      '<label class="field"><span>Количество вопросов</span><select id="testCount">' + countOptions + '</select></label>' +
+      '</div>' +
+      '<p class="form-note">В базе ' + quizCount + ' ' + plural(quizCount, 'вопрос', 'вопроса', 'вопросов') + ' с вариантами ответа и ' + openCount + ' открытых — с эталоном и самооценкой.</p>' +
+      '<div class="setup-actions"><button type="button" class="btn btn-primary btn-lg btn-block" data-action="test-start">Начать тест</button></div>' +
+      lastLine +
+      '</div>' +
+      '<div class="card rules-card">' +
+      '<h2 class="section-title">Как устроен тест</h2>' +
+      '<ul class="rules-list">' +
+      '<li><strong>С вариантами:</strong> выбери один из четырёх — правильный ответ подсветится сразу.</li>' +
+      '<li><strong>Открытые:</strong> сформулируй ответ, открой эталон и оцени себя честно.</li>' +
+      '<li><strong>В конце:</strong> результат, разбор всех вопросов и кнопка «Повторить ошибки».</li>' +
+      '<li>Таймер идёт на весь тест; ответы и ошибки сохраняются в этом браузере.</li>' +
+      '</ul></div>';
+  }
+
+  function makeTestItems(qs) {
+    return qs.map(function (q) { return { id: q.id, chosen: null, self: null, revealed: false }; });
+  }
+
+  function startTestFromSetup() {
+    var pool = shuffle(testPool(testSetup.sec));
+    var nums = testCountOptions(pool.length);
+    var count = nums.includes(Number(testSetup.count)) ? Number(testSetup.count) : nums[0];
+    var picked = pool.slice(0, count);
+    if (!picked.length) return;
+
+    stopTestTimer();
+    test = {
+      items: makeTestItems(picked),
+      idx: 0,
+      start: Date.now(),
+      finished: false,
+      section: testSetup.sec === 'all' ? null : Number(testSetup.sec),
+      mode: 'test',
+      saved: false
+    };
+    testTimer = setInterval(tickTest, 500);
+    renderTest();
+    window.scrollTo(0, 0);
+  }
+
+  function startTestFromIds(ids) {
+    var qs = ids.map(function (id) { return BY_ID[id]; }).filter(Boolean);
+    if (!qs.length) return;
+    var picked = shuffle(qs.slice());
+    stopTestTimer();
+    test = {
+      items: makeTestItems(picked),
+      idx: 0,
+      start: Date.now(),
+      finished: false,
+      section: null,
+      mode: 'errors',
+      saved: false
+    };
+    testTimer = setInterval(tickTest, 500);
+    navigate('test');
+    window.scrollTo(0, 0);
+  }
+
+  function renderTestSession(root) {
+    var item = test.items[test.idx];
+    var q = BY_ID[item.id];
+    var total = test.items.length;
+    var isLast = test.idx === total - 1;
+    var progress = Math.round((test.idx + 1) * 100 / total);
+    var elapsed = (Date.now() - test.start) / 1000;
+
+    var badges = '<span class="badge badge-sec">Раздел ' + q.sec + ' · Вопрос ' + q.num + '</span>';
+    if (q.caveat) badges += '<span class="badge badge-warn" title="' + esc(q.caveat) + '">⚠ Сверить</span>';
+    badges += q.quiz
+      ? '<span class="badge badge-primary">Выбор ответа</span>'
+      : '<span class="badge badge-sec">Открытый вопрос</span>';
+
+    var body = '';
+    if (q.quiz) {
+      var answered = item.chosen !== null;
+      body = '<div class="option-list" role="group" aria-label="Варианты ответа">';
+      q.quiz.forEach(function (text, i) {
+        var cls = 'option-btn';
+        if (answered) {
+          if (i === q.correct) cls += ' correct';
+          else if (i === item.chosen) cls += ' wrong';
+        }
+        body += '<button type="button" class="' + cls + '" data-action="test-option" data-opt="' + i + '"' + (answered ? ' disabled' : '') + '>' +
+          '<span class="option-letter">' + LETTERS[i] + '</span>' +
+          '<span class="option-text">' + esc(text) + '</span>' +
+          '</button>';
+      });
+      body += '</div>';
+
+      if (answered) {
+        var ok = item.chosen === q.correct;
+        body += '<div class="feedback ' + (ok ? 'ok' : 'bad') + '">' +
+          '<div class="feedback-title">' + (ok ? 'Верно!' : 'Неверно') + '</div>' +
+          (ok
+            ? '<p>Правильный ответ: ' + esc(q.quiz[q.correct]) + '</p>'
+            : '<p>Ты выбрал: ' + esc(q.quiz[item.chosen]) + '</p><p class="feedback-corr">Правильный ответ: <strong>' + esc(q.quiz[q.correct]) + '</strong></p>') +
+          '</div>' +
+          (q.caveat ? caveatHTML(q.caveat) : '') +
+          '<div class="actions-row"><button type="button" class="btn btn-primary" data-action="test-next">' + (isLast ? 'Показать результат' : 'Далее →') + '</button></div>';
+      }
+    } else {
+      if (!item.revealed) {
+        body = '<button type="button" class="btn btn-reveal" data-action="test-reveal">Показать эталон</button>';
+      } else {
+        body = '<div class="answer-box"><div class="answer-label">Эталонный ответ</div><p class="answer-text">' + esc(q.a) + '</p></div>' +
+          (q.caveat ? caveatHTML(q.caveat) : '');
+        if (item.self === null) {
+          body += '<p class="form-note">Сравни свой ответ с эталоном и оцени себя честно:</p>' +
+            '<div class="rate-row">' +
+            '<button type="button" class="btn btn-success" data-action="test-self" data-ok="1">✓ Ответил верно</button>' +
+            '<button type="button" class="btn btn-danger-soft" data-action="test-self" data-ok="0">✕ Ответил неверно</button>' +
+            '</div>';
+        } else {
+          body += '<div class="feedback ' + (item.self ? 'ok' : 'bad') + '">' +
+            '<div class="feedback-title">' + (item.self ? 'Засчитано' : 'Нужно повторить') + '</div>' +
+            '<p>' + (item.self ? 'Ты оценил свой ответ как верный.' : 'Вопрос попадёт в разбор ошибок и в список для тренировки.') + '</p>' +
+            '</div>' +
+            '<div class="actions-row"><button type="button" class="btn btn-primary" data-action="test-next">' + (isLast ? 'Показать результат' : 'Далее →') + '</button></div>';
+        }
+      }
+    }
+
+    root.innerHTML = '<div class="session-top">' +
+      '<button type="button" class="btn btn-ghost btn-sm" data-action="test-quit">← Выйти</button>' +
+      '<div class="session-info">' +
+      '<span class="pill">Вопрос <strong>' + (test.idx + 1) + '</strong> из ' + total + '</span>' +
+      '<span class="pill timer" id="testTimer">' + fmtClock(elapsed) + '</span>' +
+      '</div></div>' +
+      '<div class="progress-bar" role="progressbar" aria-label="Прогресс теста" aria-valuemin="0" aria-valuemax="' + total + '" aria-valuenow="' + (test.idx + 1) + '"><span style="width:' + progress + '%"></span></div>' +
+      '<div class="card q-card">' +
+      '<div class="q-meta">' + badges + '</div>' +
+      '<h2 class="q-text">' + esc(q.q) + '</h2>' +
+      body +
+      '</div>';
+  }
+
+  function finishTest() {
+    stopTestTimer();
+    var seconds = Math.max(1, Math.round((Date.now() - test.start) / 1000));
+    var ok = test.items.filter(itemCorrect).length;
+    var total = test.items.length;
+    test.ok = ok;
+    test.total = total;
+    test.seconds = seconds;
+    test.finished = true;
+    if (!test.saved) {
+      var entry = {
+        type: 'test',
+        ts: Date.now(),
+        ok: ok,
+        total: total,
+        seconds: seconds,
+        section: test.section
+      };
+      if (test.mode === 'errors') entry.mode = 'errors';
+      pushAttempt(entry);
+      test.saved = true;
+    }
+    renderTest();
+    window.scrollTo(0, 0);
+  }
+
+  function renderReviewItem(it, index) {
+    var q = BY_ID[it.id];
+    var ok = itemCorrect(it);
+    var yourAnswer = '';
+    if (q.quiz) {
+      yourAnswer = it.chosen !== null
+        ? '<p><span class="review-label">Твой ответ:</span> ' + esc(q.quiz[it.chosen]) + '</p>'
+        : '<p><span class="review-label">Твой ответ:</span> не выбран</p>';
+    } else {
+      yourAnswer = it.self === null
+        ? '<p><span class="review-label">Самооценка:</span> не выставлена</p>'
+        : '<p><span class="review-label">Самооценка:</span> ' + (it.self ? 'ответил верно' : 'ответил неверно') + '</p>';
+    }
+    var correctLine = q.quiz
+      ? '<p><span class="review-label">Правильный ответ:</span> ' + esc(q.quiz[q.correct]) + '</p>'
+      : '';
+    return '<details class="review-item"' + (ok ? '' : ' open') + '>' +
+      '<summary><span class="review-mark ' + (ok ? 'ok' : 'bad') + '">' + (ok ? '✓' : '✕') + '</span><span>' + (index + 1) + '. ' + esc(q.q) + '</span></summary>' +
+      '<div class="review-body">' +
+      correctLine +
+      yourAnswer +
+      '<p><span class="review-label">' + (q.quiz ? 'Пояснение:' : 'Эталон:') + '</span> ' + esc(q.a) + '</p>' +
+      (q.caveat ? '<p><span class="review-label">Сверить с методичкой:</span> ' + esc(q.caveat) + '</p>' : '') +
+      '</div></details>';
+  }
+
+  function gradeLabel(percent) {
+    if (percent >= 90) return 'Отлично';
+    if (percent >= 75) return 'Хорошо';
+    if (percent >= 60) return 'Можно лучше';
+    return 'Стоит повторить';
+  }
+
+  function ringClass(percent) {
+    if (percent >= 75) return 'good';
+    if (percent >= 60) return 'mid';
+    return 'low';
+  }
+
+  function renderTestResult(root) {
+    var total = test.total;
+    var percent = pct(test.ok, total);
+    var wrong = test.items.filter(function (it) { return !itemCorrect(it); });
+
+    root.innerHTML = '<div class="view-head">' +
+      '<div><p class="eyebrow">Режим · Проверка</p><h1 id="testTitle">Тест завершён</h1>' +
+      '<p class="subtitle">' + (test.mode === 'errors' ? 'Тренировка по ошибкам' : (test.section ? 'Раздел ' + test.section : 'Все разделы')) + '</p></div>' +
+      '</div>' +
+      '<div class="card result-card">' +
+      '<div class="score-ring ' + ringClass(percent) + '" style="--pct:' + percent + '"><div class="score-ring-inner"><strong>' + test.ok + ' / ' + total + '</strong><span>' + percent + '%</span></div></div>' +
+      '<h2>' + esc(gradeLabel(percent)) + '</h2>' +
+      '<p class="result-sub">Верных ответов: ' + test.ok + ' из ' + total + ' · время ' + fmtClock(test.seconds) + '</p>' +
+      '<div class="result-actions">' +
+      (wrong.length ? '<button type="button" class="btn btn-primary" data-action="test-retry-wrong">Повторить ошибки (' + wrong.length + ')</button>' : '') +
+      '<button type="button" class="btn btn-outline" data-action="test-new">Новый тест</button>' +
+      '<button type="button" class="btn btn-soft" data-view="study">К учёбе</button>' +
+      '</div></div>' +
+      '<div class="card review-box"><h3>Разбор всех вопросов</h3><div class="review-list">' +
+      test.items.map(renderReviewItem).join('') +
+      '</div></div>';
+  }
+
+  function quitTest() {
+    if (!test || test.finished) return;
+    var started = test.idx > 0 || test.items.some(itemAnswered);
+    if (started && !window.confirm('Выйти из теста? Текущий результат не сохранится.')) return;
+    stopTestTimer();
+    test = null;
+    renderTest();
+    window.scrollTo(0, 0);
+  }
+
+  // =====================================================================
+  // БИЛЕТ
+  // =====================================================================
+  var ticketSetup = { count: 5, minutes: 10, practical: true };
+  var ticket = null;
+  var ticketTimer = null;
+
+  function stopTicketTimer() {
+    if (ticketTimer !== null) {
+      clearInterval(ticketTimer);
+      ticketTimer = null;
+    }
+  }
+
+  function ticketRemainingSec() {
+    if (!ticket) return 0;
+    return Math.max(0, ticket.limitSec - Math.floor((Date.now() - ticket.start) / 1000));
+  }
+
+  function tickTicket() {
+    if (!ticket || ticket.finished) return;
+    var left = ticketRemainingSec();
+    var el = document.getElementById('ticketTimer');
+    if (el) {
+      el.textContent = fmtClock(left);
+      el.classList.toggle('danger', left <= 60);
+    }
+    if (left <= 0 && !ticket.timeUp) {
+      ticket.timeUp = true;
+      if (currentView === 'ticket') renderTicket();
+    }
+  }
+
+  function startTicket() {
+    stopTicketTimer();
+    var pool = QUESTIONS.filter(function (q) { return ticketSetup.practical || q.sec !== 10; });
+    var count = Math.min(Number(ticketSetup.count) || 5, pool.length);
+    var picked = shuffle(pool.slice()).slice(0, count);
+    ticket = {
+      items: picked.map(function (q) { return { id: q.id, revealed: false, result: null }; }),
+      idx: 0,
+      start: Date.now(),
+      limitSec: (Number(ticketSetup.minutes) || 10) * 60,
+      finished: false,
+      saved: false,
+      timeUp: false,
+      prefs: { count: ticketSetup.count, minutes: ticketSetup.minutes, practical: ticketSetup.practical }
+    };
+    ticketTimer = setInterval(tickTicket, 500);
+    renderTicket();
+    window.scrollTo(0, 0);
+  }
+
+  function renderTicket() {
+    var root = document.getElementById('view-ticket');
+    if (!ticket) {
+      renderTicketSetup(root);
+    } else if (ticket.finished) {
+      renderTicketResult(root);
+    } else {
+      renderTicketSession(root);
+    }
+  }
+
+  function renderTicketSetup(root) {
+    var countOptions = [2, 5, 10, 15].map(function (n) {
+      return '<option value="' + n + '"' + (Number(ticketSetup.count) === n ? ' selected' : '') + '>' + questionsLabel(n) + '</option>';
+    }).join('');
+    var minuteOptions = [5, 10, 15, 20, 30].map(function (n) {
+      return '<option value="' + n + '"' + (Number(ticketSetup.minutes) === n ? ' selected' : '') + '>' + n + ' мин</option>';
+    }).join('');
+
+    var lastTicket = null;
+    for (var i = 0; i < attempts.length; i++) {
+      if (attempts[i].type === 'ticket') { lastTicket = attempts[i]; break; }
+    }
+    var lastLine = lastTicket
+      ? '<div class="last-result-line">Последний билет: <strong>' + lastTicket.ok + ' / ' + lastTicket.total + '</strong> знаю · ' + esc(fmtDate(lastTicket.ts)) + '</div>'
+      : '';
+
+    root.innerHTML = '<div class="view-head">' +
+      '<div><p class="eyebrow">Режим · Экзамен</p><h1 id="ticketTitle">Билет</h1>' +
+      '<p class="subtitle">Случайный набор вопросов, таймер на подготовку и самопроверка по эталону — как на зачёте.</p></div>' +
+      '</div>' +
+      '<div class="card setup-card">' +
+      '<div class="form-grid">' +
+      '<label class="field"><span>Вопросов в билете</span><select id="ticketCount">' + countOptions + '</select></label>' +
+      '<label class="field"><span>Время на подготовку</span><select id="ticketMinutes">' + minuteOptions + '</select></label>' +
+      '</div>' +
+      '<label class="check-row"><input type="checkbox" id="ticketPractical"' + (ticketSetup.practical ? ' checked' : '') + '>' +
+      '<span>Включать практические вопросы<small>5 заданий из раздела 10 — по случайному выбору</small></span></label>' +
+      '<p class="form-note">Таймер идёт на подготовку. Ответы открываются по одному: сначала формулируешь сам, потом сверяешь с эталоном и отмечаешь «Знаю» или «Не знаю».</p>' +
+      '<div class="setup-actions"><button type="button" class="btn btn-primary btn-lg btn-block" data-action="ticket-start">Составить билет</button></div>' +
+      lastLine +
+      '</div>' +
+      '<div class="card rules-card">' +
+      '<h2 class="section-title">Как устроен билет</h2>' +
+      '<ul class="rules-list">' +
+      '<li>Вопросы выбираются случайно из всех разделов; практику можно отключить.</li>' +
+      '<li>На подготовку отводится выбранное время; когда оно закончится, ответы всё равно можно досмотреть.</li>' +
+      '<li>После каждого ответа — самооценка «Знаю / Не знаю», в конце — список вопросов с эталонами.</li>' +
+      '<li>Результат и ошибки сохраняются в этом браузере.</li>' +
+      '</ul></div>';
+  }
+
+  function renderTicketSession(root) {
+    var total = ticket.items.length;
+    var item = ticket.items[ticket.idx];
+    var q = BY_ID[item.id];
+    var remaining = ticketRemainingSec();
+    if (remaining <= 0 && !ticket.timeUp) ticket.timeUp = true;
+
+    var assessed = ticket.items.filter(function (it) { return it.result !== null; }).length;
+    var known = ticket.items.filter(function (it) { return it.result === true; }).length;
+
+    var dots = ticket.items.map(function (it, i) {
+      var cls = 'dot-btn';
+      if (it.revealed) cls += ' revealed';
+      if (it.result === true) cls += ' ok';
+      else if (it.result === false) cls += ' bad';
+      if (i === ticket.idx) cls += ' current';
+      var label = 'Вопрос ' + (i + 1) + (it.result === true ? ', знаю' : it.result === false ? ', не знаю' : '');
+      return '<button type="button" class="' + cls + '" data-action="ticket-dot" data-idx="' + i + '" aria-label="' + label + '"' + (i === ticket.idx ? ' aria-current="true"' : '') + '>' + (i + 1) + '</button>';
+    }).join('');
+
+    var badges = '<span class="badge badge-sec">Вопрос ' + (ticket.idx + 1) + ' из ' + total + ' · раздел ' + q.sec + '</span>';
+    if (q.caveat) badges += '<span class="badge badge-warn" title="' + esc(q.caveat) + '">⚠ Сверить</span>';
+    if (item.result === true) badges += '<span class="badge badge-ok">✓ Знаю</span>';
+    if (item.result === false) badges += '<span class="badge badge-danger">✕ Не знаю</span>';
+    if (!item.revealed) badges += '<span class="badge badge-sec">Ответ скрыт</span>';
+
+    var body;
+    if (!item.revealed) {
+      body = '<button type="button" class="btn btn-reveal" data-action="ticket-reveal">Показать ответ</button>';
+    } else {
+      body = '<div class="answer-box"><div class="answer-label">Эталонный ответ</div><p class="answer-text">' + esc(q.a) + '</p></div>' +
+        (q.caveat ? caveatHTML(q.caveat) : '');
+      if (item.result === null) {
+        body += '<div class="rate-row">' +
+          '<button type="button" class="btn btn-success" data-action="ticket-assess" data-ok="1">✓ Знаю</button>' +
+          '<button type="button" class="btn btn-danger-soft" data-action="ticket-assess" data-ok="0">✕ Не знаю</button>' +
+          '</div>';
+      } else {
+        body += '<div class="feedback ' + (item.result ? 'ok' : 'bad') + '">' +
+          '<div class="feedback-title">' + (item.result ? 'Знаю' : 'Не знаю') + '</div>' +
+          '<p>' + (item.result ? 'Вопрос засчитан.' : 'Вопрос попадёт в статистику ошибок.') + '</p>' +
+          '</div>';
+      }
+    }
+
+    var finishLabel = assessed === total && total > 0 ? 'Завершить билет' : 'Завершить билет (' + assessed + '/' + total + ')';
+
+    root.innerHTML = '<div class="session-top">' +
+      '<button type="button" class="btn btn-ghost btn-sm" data-action="ticket-quit">← Выйти</button>' +
+      '<div class="session-info">' +
+      '<span class="pill">Оценено <strong>' + assessed + '</strong> из ' + total + '</span>' +
+      '<span class="pill timer' + (remaining <= 60 ? ' danger' : '') + '" id="ticketTimer">' + fmtClock(remaining) + '</span>' +
+      '</div></div>' +
+      (ticket.timeUp ? '<div class="timeup-banner">Время вышло — можно досмотреть ответы и завершить билет.</div>' : '') +
+      '<div class="dot-row" role="group" aria-label="Вопросы билета">' + dots + '</div>' +
+      '<div class="progress-bar" role="progressbar" aria-label="Оценено вопросов" aria-valuemin="0" aria-valuemax="' + total + '" aria-valuenow="' + assessed + '"><span style="width:' + pct(assessed, total) + '%"></span></div>' +
+      '<div class="card q-card">' +
+      '<div class="q-meta">' + badges + '</div>' +
+      '<h2 class="q-text">' + esc(q.q) + '</h2>' +
+      body +
+      '</div>' +
+      '<div class="actions-row ticket-actions">' +
+      '<button type="button" class="btn btn-outline" data-action="ticket-prev"' + (ticket.idx === 0 ? ' disabled' : '') + '>← Назад</button>' +
+      '<button type="button" class="btn btn-outline" data-action="ticket-next"' + (ticket.idx === total - 1 ? ' disabled' : '') + '>Далее →</button>' +
+      '<button type="button" class="btn btn-primary" data-action="ticket-finish">' + finishLabel + '</button>' +
+      '</div>';
+  }
+
+  function finishTicket() {
+    stopTicketTimer();
+    var total = ticket.items.length;
+    var assessed = ticket.items.filter(function (it) { return it.result !== null; }).length;
+    if (assessed < total) {
+      if (!window.confirm('Оценено ' + assessed + ' из ' + total + '. Неоценённые вопросы будут засчитаны как «Не знаю». Завершить билет?')) {
+        ticketTimer = setInterval(tickTicket, 500);
+        return;
+      }
+    }
+    var ok = ticket.items.filter(function (it) { return it.result === true; }).length;
+    var seconds = Math.min(ticket.limitSec, Math.max(1, Math.round((Date.now() - ticket.start) / 1000)));
+    ticket.ok = ok;
+    ticket.total = total;
+    ticket.seconds = seconds;
+    ticket.assessed = assessed;
+    ticket.finished = true;
+    if (!ticket.saved) {
+      pushAttempt({ type: 'ticket', ts: Date.now(), ok: ok, total: total, seconds: seconds });
+      ticket.saved = true;
+    }
+    renderTicket();
+    window.scrollTo(0, 0);
+  }
+
+  function renderTicketResult(root) {
+    var total = ticket.total;
+    var percent = pct(ticket.ok, total);
+    var title = ticket.ok === total ? 'Билет сдан!' : (ticket.ok >= Math.ceil(total * 0.75) ? 'Хороший результат' : 'Есть что подтянуть');
+    var unassessed = total - ticket.assessed;
+
+    var review = ticket.items.map(function (it, i) {
+      var q = BY_ID[it.id];
+      var mark = it.result === true ? 'ok' : it.result === false ? 'bad' : 'pending';
+      var symbol = it.result === true ? '✓' : it.result === false ? '✕' : '–';
+      var selfLine = it.result === true
+        ? '<p><span class="review-label">Самооценка:</span> знаю</p>'
+        : it.result === false
+          ? '<p><span class="review-label">Самооценка:</span> не знаю</p>'
+          : '<p><span class="review-label">Самооценка:</span> не выставлена</p>';
+      return '<details class="review-item"' + (it.result === false ? ' open' : '') + '>' +
+        '<summary><span class="review-mark ' + mark + '">' + symbol + '</span><span>' + (i + 1) + '. ' + esc(q.q) + '</span></summary>' +
+        '<div class="review-body">' +
+        '<p><span class="review-label">Эталон:</span> ' + esc(q.a) + '</p>' +
+        selfLine +
+        (q.caveat ? '<p><span class="review-label">Сверить с методичкой:</span> ' + esc(q.caveat) + '</p>' : '') +
+        '</div></details>';
+    }).join('');
+
+    root.innerHTML = '<div class="view-head">' +
+      '<div><p class="eyebrow">Режим · Экзамен</p><h1 id="ticketTitle">Билет разобран</h1>' +
+      '<p class="subtitle">' + (unassessed > 0 ? 'Не оценено вопросов: ' + unassessed : 'Все вопросы оценены') + '</p></div>' +
+      '</div>' +
+      '<div class="card result-card">' +
+      '<div class="score-ring ' + ringClass(percent) + '" style="--pct:' + percent + '"><div class="score-ring-inner"><strong>' + ticket.ok + ' / ' + total + '</strong><span>' + percent + '%</span></div></div>' +
+      '<h2>' + esc(title) + '</h2>' +
+      '<p class="result-sub">Самооценка «Знаю»: ' + ticket.ok + ' из ' + total + ' · время ' + fmtClock(ticket.seconds) + '</p>' +
+      '<div class="result-actions">' +
+      '<button type="button" class="btn btn-primary" data-action="ticket-again">Ещё билет</button>' +
+      '<button type="button" class="btn btn-outline" data-action="ticket-new">Настроить билет</button>' +
+      '<button type="button" class="btn btn-soft" data-view="study">К учёбе</button>' +
+      '</div></div>' +
+      '<div class="card review-box"><h3>Вопросы билета и эталоны</h3><div class="review-list">' + review + '</div></div>';
+  }
+
+  function quitTicket() {
+    if (!ticket || ticket.finished) return;
+    var started = ticket.items.some(function (it) { return it.revealed || it.result !== null; });
+    if (started && !window.confirm('Выйти из билета? Текущий билет не сохранится.')) return;
+    stopTicketTimer();
+    ticket = null;
+    renderTicket();
+    window.scrollTo(0, 0);
+  }
+
+  // =====================================================================
+  // ПРОГРЕСС
+  // =====================================================================
+  function historyItemHTML(h) {
+    var percent = pct(h.ok, h.total);
+    var cls = percent >= 75 ? 'good' : percent >= 60 ? 'mid' : 'low';
+    var isTicket = h.type === 'ticket';
+    var title;
+    if (isTicket) {
+      title = 'Билет · ' + questionsLabel(h.total);
+    } else {
+      title = 'Тест' + (h.section ? ' · раздел ' + h.section : '') + (h.mode === 'errors' ? ' · ошибки' : '');
+    }
+    return '<div class="history-item">' +
+      '<span class="history-icon' + (isTicket ? ' ticket' : '') + '">' + (isTicket ? 'БИЛ' : 'ТЕСТ') + '</span>' +
+      '<div class="history-main"><div class="history-title">' + esc(title) + '</div>' +
+      '<div class="history-date">' + esc(fmtDate(h.ts)) + ' · ' + fmtClock(h.seconds) + '</div></div>' +
+      '<span class="history-score ' + cls + '">' + h.ok + '/' + h.total + ' · ' + percent + '%</span>' +
+      '</div>';
+  }
+
+  function getErrors() {
+    return QUESTIONS.map(function (q) { return { q: q, st: qstats[q.id] }; })
+      .filter(function (x) { return x.st && x.st.bad > 0; })
+      .sort(function (a, b) { return (b.st.bad - a.st.bad) || ((b.st.last || 0) - (a.st.last || 0)); });
+  }
+
+  function renderStats() {
+    var root = document.getElementById('view-stats');
+    var total = QUESTIONS.length;
+    var known = QUESTIONS.filter(function (q) { return marks[q.id] === 'known'; }).length;
+    var repeat = QUESTIONS.filter(function (q) { return marks[q.id] === 'repeat'; }).length;
+    var unmarked = total - known - repeat;
+    var caveatCount = QUESTIONS.filter(function (q) { return !!q.caveat; }).length;
+
+    var secRows = SECTIONS.map(function (s) {
+      var qs = QUESTIONS.filter(function (q) { return q.sec === s.id; });
+      var k = qs.filter(function (q) { return marks[q.id] === 'known'; }).length;
+      var p = pct(k, qs.length);
+      return '<button type="button" class="sec-row" data-action="stats-jump" data-sec="' + s.id + '" title="Открыть раздел в режиме учёбы">' +
+        '<div class="sec-row-top"><span class="sec-name">' + s.id + '. ' + esc(s.title) + '</span><span class="sec-count">' + k + ' / ' + qs.length + '</span></div>' +
+        '<div class="mini-bar"><span' + (p === 100 ? ' class="done"' : '') + ' style="width:' + p + '%"></span></div>' +
+        '</button>';
+    }).join('');
+
+    var errors = getErrors();
+    var errorsHtml;
+    if (errors.length) {
+      errorsHtml = '<div class="error-list">' + errors.slice(0, 8).map(function (e) {
+        return '<div class="error-item"><span class="err-count">✕ ' + e.st.bad + '</span><span class="err-q">Раздел ' + e.q.sec + ' · вопрос ' + e.q.num + '. ' + esc(e.q.q) + '</span></div>';
+      }).join('') + '</div>' +
+        '<div class="actions-row"><button type="button" class="btn btn-primary" data-action="stats-train-errors">Тренировать ошибки (' + errors.length + ')</button></div>';
+    } else {
+      errorsHtml = '<p class="empty-mini">Пока нет ошибок: пройди тест или билет, чтобы здесь появились слабые места.</p>';
+    }
+
+    var historyHtml = attempts.length
+      ? '<div class="history-list">' + attempts.slice(0, 12).map(historyItemHTML).join('') + '</div>'
+      : '<p class="empty-mini">История пуста. Результаты тестов и билетов появятся здесь.</p>';
+
+    root.innerHTML = '<div class="view-head">' +
+      '<div><p class="eyebrow">Режим · Аналитика</p><h1 id="statsTitle">Прогресс</h1>' +
+      '<p class="subtitle">Что уже знаешь, что стоит повторить и где были ошибки. Данные хранятся только в этом браузере.</p></div>' +
+      '<div class="stat-pill">Отмечено <strong>' + (known + repeat) + ' / ' + total + '</strong></div>' +
+      '</div>' +
+      '<div class="stats-grid">' +
+      '<div class="stat-card good"><strong>' + known + '</strong><span>знаю</span></div>' +
+      '<div class="stat-card warn"><strong>' + repeat + '</strong><span>повторить</span></div>' +
+      '<div class="stat-card"><strong>' + unmarked + '</strong><span>без отметки</span></div>' +
+      '<div class="stat-card primary"><strong>' + caveatCount + '</strong><span>с пометкой «сверить»</span></div>' +
+      '</div>' +
+      '<div class="card"><h2 class="section-title">По разделам</h2><div class="section-progress-list">' + secRows + '</div></div>' +
+      '<div class="card"><h2 class="section-title">Вопросы с ошибками</h2>' + errorsHtml + '</div>' +
+      '<div class="card"><h2 class="section-title">История попыток</h2>' + historyHtml + '</div>' +
+      '<div class="card danger-zone"><p>Сбросить отметки «Знаю / Повторить», статистику ошибок и историю попыток на этом устройстве.</p>' +
+      '<button type="button" class="btn btn-danger-soft btn-sm" data-action="stats-reset">Сбросить прогресс</button></div>';
+  }
+
+  function resetProgress() {
+    if (!window.confirm('Сбросить весь прогресс? Отметки «Знаю / Повторить», ошибки и историю попыток нельзя будет восстановить.')) return;
+    marks = {};
+    qstats = {};
+    attempts = [];
+    store.remove(KEY_MARKS);
+    store.remove(KEY_QSTATS);
+    store.remove(KEY_HISTORY);
+    study.idx = 0;
+    study.revealed = false;
+    renderStats();
+    showToast('Прогресс сброшен');
+  }
+
+  // =====================================================================
+  // РОУТЕР И СОБЫТИЯ
+  // =====================================================================
+  function renderCurrentView() {
+    if (currentView === 'study') renderStudy();
+    else if (currentView === 'test') renderTest();
+    else if (currentView === 'ticket') renderTicket();
+    else if (currentView === 'stats') renderStats();
+  }
+
+  function navigate(view, fromHash) {
+    if (VIEWS.indexOf(view) === -1) view = 'study';
+    var changed = currentView !== view;
+    currentView = view;
+    document.querySelectorAll('.view').forEach(function (el) {
+      el.classList.toggle('active', el.id === 'view-' + view);
+    });
+    document.querySelectorAll('[data-view]').forEach(function (btn) {
+      var on = btn.getAttribute('data-view') === view;
+      btn.classList.toggle('active', on);
+      if (on) btn.setAttribute('aria-current', 'page');
+      else btn.removeAttribute('aria-current');
+    });
+    if (!fromHash && location.hash.slice(1) !== view) {
+      try {
+        window.history.replaceState(null, '', '#' + view);
+      } catch (e) {
+        location.hash = view;
+      }
+    }
+    renderCurrentView();
+    if (changed) window.scrollTo(0, 0);
+  }
+
+  window.addEventListener('hashchange', function () {
+    var v = location.hash.slice(1);
+    navigate(VIEWS.indexOf(v) !== -1 ? v : 'study', true);
+  });
+
+  document.addEventListener('click', function (e) {
+    var navBtn = e.target.closest ? e.target.closest('[data-view]') : null;
+    if (navBtn) {
+      e.preventDefault();
+      navigate(navBtn.getAttribute('data-view'));
+    }
+  });
+
+  var mainEl = document.getElementById('main');
+
+  mainEl.addEventListener('click', function (e) {
+    var btn = e.target.closest ? e.target.closest('[data-action]') : null;
+    if (!btn) return;
+    var action = btn.getAttribute('data-action');
+
+    // --- Учёба ---
+    if (action === 'study-sec') {
+      study.sec = btn.getAttribute('data-sec');
+      study.idx = 0;
+      study.revealed = false;
+      renderStudy();
+      window.scrollTo(0, 0);
+      return;
+    }
+    if (action === 'study-reveal') {
+      study.revealed = true;
+      renderStudy();
+      return;
+    }
+    if (action === 'study-rate') {
+      rateStudy(btn.getAttribute('data-rate'));
+      return;
+    }
+    if (action === 'study-unmark') {
+      var curDeck = studyDeck();
+      var curQ = curDeck[study.idx];
+      if (!curQ) return;
+      delete marks[curQ.id];
+      saveMarks();
+      renderStudy();
+      showToast('Отметка снята');
+      return;
+    }
+    if (action === 'study-prev') { moveStudy(-1); return; }
+    if (action === 'study-next') { moveStudy(1); return; }
+    if (action === 'study-reset-filters') { studyResetFilters(); return; }
+
+    // --- Тест ---
+    if (action === 'test-start') { startTestFromSetup(); return; }
+    if (action === 'test-quit') { quitTest(); return; }
+    if (action === 'test-option') {
+      if (!test || test.finished) return;
+      var tItem = test.items[test.idx];
+      if (tItem.chosen !== null) return;
+      var optIndex = Number(btn.getAttribute('data-opt'));
+      var tq = BY_ID[tItem.id];
+      if (!tq || !tq.quiz) return;
+      tItem.chosen = optIndex;
+      recordAnswer(tq, optIndex === tq.correct);
+      renderTest();
+      return;
+    }
+    if (action === 'test-reveal') {
+      if (!test || test.finished) return;
+      test.items[test.idx].revealed = true;
+      renderTest();
+      return;
+    }
+    if (action === 'test-self') {
+      if (!test || test.finished) return;
+      var sItem = test.items[test.idx];
+      if (sItem.self !== null) return;
+      var sq = BY_ID[sItem.id];
+      sItem.self = btn.getAttribute('data-ok') === '1';
+      recordAnswer(sq, sItem.self);
+      renderTest();
+      return;
+    }
+    if (action === 'test-next') {
+      if (!test || test.finished) return;
+      if (test.idx >= test.items.length - 1) {
+        finishTest();
+      } else {
+        test.idx += 1;
+        renderTest();
+        window.scrollTo(0, 0);
+      }
+      return;
+    }
+    if (action === 'test-retry-wrong') {
+      if (!test) return;
+      var wrongIds = test.items.filter(function (it) { return !itemCorrect(it); }).map(function (it) { return it.id; });
+      if (wrongIds.length) startTestFromIds(wrongIds);
+      return;
+    }
+    if (action === 'test-new') {
+      stopTestTimer();
+      test = null;
+      renderTest();
+      window.scrollTo(0, 0);
+      return;
+    }
+
+    // --- Билет ---
+    if (action === 'ticket-start') { startTicket(); return; }
+    if (action === 'ticket-quit') { quitTicket(); return; }
+    if (action === 'ticket-reveal') {
+      if (!ticket || ticket.finished) return;
+      ticket.items[ticket.idx].revealed = true;
+      renderTicket();
+      return;
+    }
+    if (action === 'ticket-assess') {
+      if (!ticket || ticket.finished) return;
+      var tkItem = ticket.items[ticket.idx];
+      if (tkItem.result !== null) return;
+      tkItem.result = btn.getAttribute('data-ok') === '1';
+      recordAnswer(BY_ID[tkItem.id], tkItem.result);
+      renderTicket();
+      return;
+    }
+    if (action === 'ticket-prev') {
+      if (!ticket || ticket.finished) return;
+      if (ticket.idx > 0) {
+        ticket.idx -= 1;
+        renderTicket();
+        window.scrollTo(0, 0);
+      }
+      return;
+    }
+    if (action === 'ticket-next') {
+      if (!ticket || ticket.finished) return;
+      if (ticket.idx < ticket.items.length - 1) {
+        ticket.idx += 1;
+        renderTicket();
+        window.scrollTo(0, 0);
+      }
+      return;
+    }
+    if (action === 'ticket-dot') {
+      if (!ticket || ticket.finished) return;
+      var newIdx = Number(btn.getAttribute('data-idx'));
+      if (Number.isFinite(newIdx) && newIdx >= 0 && newIdx < ticket.items.length) {
+        ticket.idx = newIdx;
+        renderTicket();
+        window.scrollTo(0, 0);
+      }
+      return;
+    }
+    if (action === 'ticket-finish') {
+      if (!ticket || ticket.finished) return;
+      finishTicket();
+      return;
+    }
+    if (action === 'ticket-new') {
+      stopTicketTimer();
+      ticket = null;
+      renderTicket();
+      window.scrollTo(0, 0);
+      return;
+    }
+    if (action === 'ticket-again') {
+      if (!ticket) return;
+      if (ticket.prefs) ticketSetup = { count: ticket.prefs.count, minutes: ticket.prefs.minutes, practical: ticket.prefs.practical };
+      stopTicketTimer();
+      ticket = null;
+      startTicket();
+      return;
+    }
+
+    // --- Прогресс ---
+    if (action === 'stats-jump') {
+      study.sec = btn.getAttribute('data-sec');
+      study.filter = 'all';
+      study.idx = 0;
+      study.revealed = false;
+      navigate('study');
+      window.scrollTo(0, 0);
+      return;
+    }
+    if (action === 'stats-train-errors') {
+      var errIds = getErrors().map(function (e) { return e.q.id; });
+      if (errIds.length) startTestFromIds(errIds);
+      return;
+    }
+    if (action === 'stats-reset') { resetProgress(); return; }
+  });
+
+  mainEl.addEventListener('change', function (e) {
+    var t = e.target;
+    if (t.id === 'studyFilter') {
+      study.filter = t.value;
+      study.idx = 0;
+      study.revealed = false;
+      renderStudy();
+      window.scrollTo(0, 0);
+      return;
+    }
+    if (t.id === 'testSec') {
+      testSetup.sec = t.value;
+      var pool = testPool(testSetup.sec);
+      var nums = testCountOptions(pool.length);
+      if (!nums.includes(Number(testSetup.count))) testSetup.count = nums[0];
+      renderTest();
+      return;
+    }
+    if (t.id === 'testCount') {
+      testSetup.count = Number(t.value) || 10;
+      return;
+    }
+    if (t.id === 'ticketCount') { ticketSetup.count = Number(t.value) || 5; return; }
+    if (t.id === 'ticketMinutes') { ticketSetup.minutes = Number(t.value) || 10; return; }
+    if (t.id === 'ticketPractical') { ticketSetup.practical = !!t.checked; return; }
+  });
+
+  // --- Горячие клавиши в режиме учёбы ---
+  document.addEventListener('keydown', function (e) {
+    if (currentView !== 'study') return;
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    var tag = (e.target && e.target.tagName || '').toLowerCase();
+    if (['button', 'a', 'input', 'select', 'textarea', 'summary'].indexOf(tag) !== -1) return;
+    if (e.key === ' ' || e.key === 'Spacebar') {
+      if (!study.revealed) {
+        e.preventDefault();
+        study.revealed = true;
+        renderStudy();
+      }
+      return;
+    }
+    if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      moveStudy(1);
+      return;
+    }
+    if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      moveStudy(-1);
+      return;
+    }
+    if (study.revealed && e.key === '1') { rateStudy('known'); return; }
+    if (study.revealed && e.key === '2') { rateStudy('repeat'); return; }
+  });
+
+  // --- Старт ---
+  var initial = location.hash.slice(1);
+  navigate(VIEWS.indexOf(initial) !== -1 ? initial : 'study', true);
+})();
+
+</script>
+</body>
+</html>
